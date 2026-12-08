@@ -1,25 +1,24 @@
-/* 开屏人物位：@rive-app/canvas 2.58.0（MIT），随静态站一起提供，不走 CDN。
-   实名以 runtime 列出的为准（规范 §4.2：粗读字符串不要当状态名用）：
-   - 画板不是 "main"。英雄画板是「春芽_透明_棋盘格预览」（1299×1693）。
-   - 状态机不是 "State Machine 1"。那个名字只在水印画板上。
-     英雄状态机叫 "main"，输入 replay 是 Trigger。
-   - 四条线性动画没有名字，循环标记都是 loop。页面只播状态机，不单独播时间线，
-     避免把开场整段 loop。状态名在 runtime 里是空字符串，这里不另起 Intro/Idle。
-   文件开头约两秒是导出水印（黑底 R）。画布先不显示，角落不再是纯黑后再露出来，
-   这样开屏仍是暖米白，水印不进画面。 */
+/* 开屏人物：本地 @rive-app/canvas（vendor/rive，现为 2.58.0），不走 CDN。
+   资源 assets/spring.riv（嵌入导出）。画板「春芽_透明_棋盘格预览」必须点名，
+   文件里还有 Watermark 等画板，不写 artboard 会落到默认画板。
+   状态机 main。悬停摇摆在 .riv 的 Pointer Enter/Exit 里，不要关 Rive listeners。
+   DPR 补丁在 index.html、rive.js 之前。autoplay 保持 false，onLoad 里先铺满
+   绘制表面、露出画布，再 play()。
+   这份导出在开场大约 2.5 秒是满幅黑底 RIVE 水印，onLoad 时已经画在画布上。
+   遮罩保持不透明，直到采样不再是满幅黑底，再加 .loaded 淡出，用户才看得到土堆。 */
 (function () {
   var ARTBOARD = "春芽_透明_棋盘格预览";
   var STATE_MACHINE = "main";
+  var wrap = document.getElementById("open-breathe-wrap");
   var canvas = document.getElementById("open-breathe");
   var fallback = document.querySelector(".mascot-fallback");
-  if (!canvas) return;
+  if (!canvas || !wrap) return;
 
   function showFallback() {
-    canvas.hidden = true;
-    if (fallback) {
+    wrap.hidden = true;
+    if (!fallback) return;
     if (!fallback.getAttribute("src")) fallback.src = fallback.getAttribute("data-src");
     fallback.hidden = false;
-  }
   }
 
   if (!window.rive || !window.rive.Rive) {
@@ -35,81 +34,107 @@
   }
 
   canvas.getContext("2d", { willReadFrequently: true });
-  var revealed = false;
-  var sawCover = false;
-
-  function cornerCovered(pixel) {
-    return pixel[3] > 180 && pixel[0] < 28 && pixel[1] < 28 && pixel[2] < 28;
-  }
-
-  function sampleCorner(x, y) {
-    var ctx = canvas.getContext("2d");
-    if (!ctx || canvas.width < 4 || canvas.height < 4) return null;
-    var sx = Math.max(1, Math.min(canvas.width - 2, x));
-    var sy = Math.max(1, Math.min(canvas.height - 2, y));
-    try {
-      return ctx.getImageData(sx, sy, 1, 1).data;
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function reveal() {
-    if (revealed) return;
-    revealed = true;
-    canvas.classList.add("is-on");
-    canvas.removeAttribute("aria-hidden");
-  }
-
-  // 只在水印快结束时抽几次角落像素，不在每一帧读画布，避免拖慢状态机。
-  function watchCover() {
-    if (revealed) return;
-    var w = canvas.width;
-    var h = canvas.height;
-    var corners = [
-      sampleCorner(2, 2),
-      sampleCorner(w - 3, 2),
-      sampleCorner(2, h - 3),
-      sampleCorner(w - 3, h - 3)
-    ];
-    if (corners.some(function (pixel) { return !pixel; })) return;
-    if (corners.every(cornerCovered)) sawCover = true;
-    else if (sawCover) reveal();
-  }
 
   var inst = new rive.Rive({
-    src: "assets/chunya-open-breathe.riv",
+    src: "assets/spring.riv",
     canvas: canvas,
-    autoplay: true,
     artboard: ARTBOARD,
     stateMachine: STATE_MACHINE,
-    shouldDisableRiveListeners: true,
+    autoplay: false,
+    autoBind: true,
     layout: new rive.Layout({
       fit: rive.Fit.Contain,
       alignment: rive.Alignment.Center
     }),
     onLoad: function () {
       inst.resizeDrawingSurfaceToCanvas();
-      var tries = 0;
-      function poke() {
-        if (revealed) return;
-        tries += 1;
-        watchCover();
-        if (revealed) return;
-        if (tries >= 16) {
-          reveal();
-          return;
-        }
-        setTimeout(poke, 150);
-      }
-      setTimeout(poke, 1700);
+      canvas.classList.add("ready");
+      inst.play();
+      startWatch();
     },
-    onLoadError: function () {
+    onLoadError: function (err) {
+      console.error("Rive 加载失败", err);
       showFallback();
     }
   });
 
-  window.addEventListener("resize", function () {
+  // 满幅近黑才算水印卡。土堆和角色是有颜色的不透明像素，角上是透明的。
+  function frameIsCoverCard() {
+    var w = canvas.width;
+    var h = canvas.height;
+    if (w < 8 || h < 8) return true;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return true;
+    var xs = [2, (w * 0.35) | 0, w >> 1, w - 3];
+    var ys = [2, (h * 0.45) | 0, (h * 0.72) | 0, h - 3];
+    var dark = 0;
+    var painted = 0;
+    for (var yi = 0; yi < ys.length; yi++) {
+      for (var xi = 0; xi < xs.length; xi++) {
+        var pixel;
+        try {
+          pixel = ctx.getImageData(xs[xi], ys[yi], 1, 1).data;
+        } catch (err) {
+          return true;
+        }
+        if (pixel[3] > 180 && pixel[0] < 32 && pixel[1] < 32 && pixel[2] < 32) dark++;
+        else if (pixel[3] > 40 && (pixel[0] > 40 || pixel[1] > 40 || pixel[2] > 40)) painted++;
+      }
+    }
+    if (dark >= 10) return true;
+    if (painted >= 2) return false;
+    return true;
+  }
+
+  var watchGen = 0;
+  function startWatch() {
+    var gen = ++watchGen;
+    var started = performance.now();
+    function tick() {
+      if (gen !== watchGen) return;
+      var elapsed = performance.now() - started;
+      if (!frameIsCoverCard() || elapsed > 4500) {
+        wrap.classList.add("loaded");
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function coverNow() {
+    wrap.classList.add("hold");
+    wrap.classList.remove("loaded");
+    void wrap.offsetWidth;
+    wrap.classList.remove("hold");
+  }
+
+  // 任务书要求 fire('replay')。这份文件的触发器不会把入场倒回土堆
+  // （状态名会跳一下，画面停在站定姿势），所以接着用同一画板和状态机 reset，
+  // 入场才会从头再播。遮罩先盖住，水印结束再淡出。
+  function replayFromStart() {
+    coverNow();
+    inst.reset({
+      artboard: ARTBOARD,
+      stateMachine: STATE_MACHINE,
+      autoplay: true,
+      autoBind: true
+    });
     inst.resizeDrawingSurfaceToCanvas();
+    inst.play();
+    startWatch();
+  }
+
+  canvas.addEventListener("click", function () {
+    var inputs = inst.stateMachineInputs(STATE_MACHINE) || [];
+    var replay = inputs.find(function (input) { return input.name === "replay"; });
+    if (replay) replay.fire();
+    replayFromStart();
   });
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(function () {
+      inst.resizeDrawingSurfaceToCanvas();
+    }).observe(wrap);
+  }
 })();
