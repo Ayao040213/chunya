@@ -10,7 +10,9 @@
   <div class="fit">
     <main class="stage" aria-label="春芽登录">
       <img class="logo" src="assets/01_logo_chunya.png" alt="春芽" width="249" height="102">
-      <canvas id="open-breathe" class="mascot" width="470" height="613" role="img" aria-label="春芽吉祥物" aria-hidden="true"></canvas>
+      <div class="mascot rive-wrap" id="open-breathe-wrap">
+        <canvas id="open-breathe" role="img" aria-label="春芽吉祥物"></canvas>
+      </div>
       <img class="mascot mascot-fallback" data-src="assets/02_mascot_group.png" alt="春芽吉祥物" width="333" height="355" hidden>
       <h1 class="title">
         <img src="assets/03_title_春芽相伴.png" alt="春芽相伴" width="426" height="159">
@@ -19,6 +21,10 @@
       <a class="btn-start" href="login.html">开始</a>
     </main>
   </div>
+  <script>
+    // 必须在加载 rive.js 之前。高分屏 devicePixelRatio>1 会黑屏，固定为 1，交给 CSS 缩放。
+    Object.defineProperty(window, 'devicePixelRatio', { get: () => 1 });
+  </script>
   <script src="vendor/rive/rive.js"></script>
   <script src="open-breathe.js"></script>
 </body>

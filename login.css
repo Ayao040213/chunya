@@ -98,24 +98,42 @@ body {
   z-index: 10;
 }
 
-/* 人物位。画板 1299×1693，高度跟着宽度走，开场土堆和弹出才不会被裁掉。
-   角色在画板偏下，四周是和页面一样的暖米白。避开左上角标和右侧文案。 */
+/* 人物位仍在原坐标。画板实测 1765×1841，容器用真实比例；画布 CSS 铺满，不写死 width/height。
+   指针事件打开，悬停摇摆和点击重播才能落到画布上。 */
 .mascot {
   left: 336px;
   top: 40px;
   width: 470px;
-  height: 613px;
+  aspect-ratio: 1765 / 1841;
   z-index: 5;
   background: #F7F4EC;
-  pointer-events: none;
 }
 
-#open-breathe {
+/* 开场遮罩盖住运行时占位卡。底色用页面暖米白，避免淡出时闪白。 */
+.rive-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #F7F4EC;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  z-index: 2;
+}
+
+.rive-wrap.loaded::after {
   opacity: 0;
 }
 
-#open-breathe.is-on {
-  opacity: 1;
+.rive-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.rive-wrap canvas.ready {
+  visibility: visible;
 }
 
 .mascot[hidden] {
@@ -266,10 +284,17 @@ body {
     align-self: flex-start;
   }
 
+  /* 静态流里 ::after 仍要相对人物盒定位；left/top 是桌面绝对定位用的，必须清掉。 */
+  .rive-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
   .mascot {
     width: min(280px, 82%);
     height: auto;
-    aspect-ratio: 1299 / 1693;
+    aspect-ratio: 1765 / 1841;
     margin-top: 16px;
   }
 
