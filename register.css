@@ -94,18 +94,17 @@
   transform: translateY(2px);
 }
 
-/* 静息是睁眼，和注册 1.0 画板一致，密码默认遮住。
-   点一下显示密码并画上斜杠（闭）；再点一下斜杠消失，密码重新遮住。 */
+/* 斜杠表示密码被遮住。默认圆点加斜杠；点开显示文字时斜杠消失。 */
 .eye-toggle {
   color: var(--text-muted);
 }
 
 .eye-toggle .eye-slash {
-  display: none;
+  display: block;
 }
 
 .eye-toggle.is-revealed .eye-slash {
-  display: block;
+  display: none;
 }
 
 @media (hover: hover) {
