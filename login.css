@@ -98,53 +98,13 @@ body {
   z-index: 10;
 }
 
-/* 人物位仍在原坐标。画板实测 1765×1841，容器用真实比例；画布 CSS 铺满，不写死 width/height。
-   指针事件打开，悬停摇摆和点击重播才能落到画布上。 */
+/* 191,264 → 524,619 */
 .mascot {
-  left: 336px;
-  top: 40px;
-  width: 470px;
-  aspect-ratio: 1765 / 1841;
+  left: 191px;
+  top: 264px;
+  width: 333px;
+  height: 355px;
   z-index: 5;
-  background: #F7F4EC;
-}
-
-/* 开场遮罩盖住运行时占位卡。底色用页面暖米白，避免淡出时闪白。 */
-.rive-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #F7F4EC;
-  pointer-events: none;
-  transition: opacity .35s ease;
-  z-index: 2;
-}
-
-.rive-wrap.loaded::after {
-  opacity: 0;
-}
-
-.rive-wrap canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  visibility: hidden;
-  cursor: pointer;
-}
-
-.rive-wrap canvas.ready {
-  visibility: visible;
-}
-
-.mascot[hidden] {
-  display: none !important;
-}
-
-/* 桌面水印遮挡 / 手机替代：静态人物图。站姿无土堆，但是页面既有替代资源。 */
-.mascot-fallback {
-  object-fit: contain;
-  z-index: 6;
-  pointer-events: none;
 }
 
 /* 843,271 → 1269,430 */
@@ -287,23 +247,9 @@ body {
     align-self: flex-start;
   }
 
-  /* 手机不播 Rive：藏画布容器，只留静态人物图。 */
-  .rive-wrap {
-    display: none !important;
-  }
-
   .mascot {
-    width: min(280px, 82%);
-    height: auto;
-    aspect-ratio: 1765 / 1841;
-    margin-top: 16px;
-  }
-
-  .mascot-fallback {
-    position: static;
-    left: auto;
-    top: auto;
-    display: block;
+    width: min(300px, 86%);
+    margin-top: 28px;
   }
 
   .title {
