@@ -140,8 +140,11 @@ body {
   display: none !important;
 }
 
+/* 桌面水印遮挡 / 手机替代：静态人物图。站姿无土堆，但是页面既有替代资源。 */
 .mascot-fallback {
   object-fit: contain;
+  z-index: 6;
+  pointer-events: none;
 }
 
 /* 843,271 → 1269,430 */
@@ -284,11 +287,9 @@ body {
     align-self: flex-start;
   }
 
-  /* 静态流里 ::after 仍要相对人物盒定位；left/top 是桌面绝对定位用的，必须清掉。 */
+  /* 手机不播 Rive：藏画布容器，只留静态人物图。 */
   .rive-wrap {
-    position: relative;
-    left: auto;
-    top: auto;
+    display: none !important;
   }
 
   .mascot {
@@ -296,6 +297,13 @@ body {
     height: auto;
     aspect-ratio: 1765 / 1841;
     margin-top: 16px;
+  }
+
+  .mascot-fallback {
+    position: static;
+    left: auto;
+    top: auto;
+    display: block;
   }
 
   .title {
