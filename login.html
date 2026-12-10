@@ -53,7 +53,7 @@
           </div>
 
           <button class="btn-login" id="login-btn" type="button">登录</button>
-          <button class="btn-register" id="signup-btn" type="button">注册</button>
+          <a class="btn-register" id="signup-btn" href="register.html">注册</a>
           <div class="msg" id="msg" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -106,9 +106,6 @@
     signIn();
   });
   document.getElementById('login-btn').onclick = signIn;
-  document.getElementById('signup-btn').onclick = function () {
-    window.location.href = 'register.html';
-  };
   document.getElementById('logout-btn').onclick = async function () {
     await signOut();
     var m = document.getElementById('msg');
