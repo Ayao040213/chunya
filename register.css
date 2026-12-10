@@ -1,0 +1,133 @@
+/* 注册页按钮与密码眼睛。
+   壳、输入框、顶栏沿用 login-form.css，避免改登录页视觉。
+   主钮 / 幽灵钮的悬停和按下对照注册 1.0 画板：
+   主钮静息面 #98C058、厚度 #88A858 露出 6px；
+   悬停面加深为 #88A858、厚度改 #688828，仍露出 6px；
+   按下时面和字下移 2px，厚度层停在原地，露出 4px。
+   幽灵钮悬停内填 #EBE4D6；按下时描边、内填和字一起下移 2px，底边厚度不动。 */
+
+.btn-signup,
+.btn-to-login {
+  width: 100%;
+  height: 56px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  border: none;
+  background: #98C058;
+  color: #ffffff;
+  box-shadow: 0 6px 0 #88A858;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+}
+
+.btn-signup:focus-visible {
+  outline: 3px solid var(--brand-ghost);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .btn-signup:hover:not(:disabled) {
+    background: #88A858;
+    box-shadow: 0 6px 0 #688828;
+  }
+}
+
+.btn-signup:active:not(:disabled) {
+  background: #88A858;
+  box-shadow: 0 4px 0 #688828;
+  transform: translateY(2px);
+}
+
+.btn-to-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  background: #F7F4EC;
+  color: #688828;
+  border: 2px solid #688828;
+  box-shadow: 0 3px 0 #688828;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-to-login:link,
+.btn-to-login:visited {
+  color: #688828;
+  text-decoration: none;
+}
+
+.btn-to-login:focus-visible {
+  outline: 3px solid var(--brand-ghost);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .btn-to-login:hover {
+    background: #EBE4D6;
+    color: #688828;
+    border-color: #688828;
+  }
+}
+
+.btn-to-login:active {
+  background: #EBE4D6;
+  color: #688828;
+  border-color: #688828;
+  box-shadow: 0 1px 0 #688828;
+  transform: translateY(2px);
+}
+
+/* 斜杠表示密码被遮住。默认圆点加斜杠；点开显示文字时斜杠消失。 */
+.eye-toggle {
+  color: var(--text-muted);
+}
+
+.eye-toggle .eye-slash {
+  display: block;
+}
+
+.eye-toggle.is-revealed .eye-slash {
+  display: none;
+}
+
+@media (hover: hover) {
+  .eye-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--text-muted);
+  }
+}
+
+.eye-toggle:active,
+.eye-toggle[aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .btn-signup,
+  .btn-to-login {
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .btn-to-login {
+    letter-spacing: 0.02em;
+  }
+}
