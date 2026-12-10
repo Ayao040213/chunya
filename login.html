@@ -106,7 +106,9 @@
     signIn();
   });
   document.getElementById('login-btn').onclick = signIn;
-  document.getElementById('signup-btn').onclick = signUp;
+  document.getElementById('signup-btn').onclick = function () {
+    window.location.href = 'register.html';
+  };
   document.getElementById('logout-btn').onclick = async function () {
     await signOut();
     var m = document.getElementById('msg');

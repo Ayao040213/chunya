@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册账号 · 春芽</title>
+  <link rel="stylesheet" href="login-form.css">
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a class="back-link" href="login.html">← 返回</a>
+      <img
+        class="brand-logo"
+        src="assets/chunya_logo.png"
+        alt="chunya"
+        height="48"
+      >
+    </div>
+
+    <div id="login-view">
+      <div class="form-wrap">
+        <form class="login-form" id="register-form" action="#" method="post" autocomplete="on">
+          <h1 class="title">注册账号</h1>
+
+          <div class="field">
+            <label for="email">邮箱/用户名</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              inputmode="email"
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">密码</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="peek-btn eye-toggle" id="toggle-password" aria-label="显示密码" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                  <path d="M2.2 12S5.8 6.2 12 6.2 21.8 12 21.8 12 18.2 17.8 12 17.8 2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                  <path class="eye-slash" d="M4.8 6.2 L19.2 17.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">确认密码</label>
+            <div class="password-wrap">
+              <input
+                id="confirm-password"
+                name="confirm-password"
+                type="password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="peek-btn eye-toggle" id="toggle-confirm" aria-label="显示密码" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                  <path d="M2.2 12S5.8 6.2 12 6.2 21.8 12 21.8 12 18.2 17.8 12 17.8 2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                  <path class="eye-slash" d="M4.8 6.2 L19.2 17.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-signup" id="register-btn" type="submit">注册</button>
+          <a class="btn-to-login" href="login.html">已有账号？去登录</a>
+          <div class="msg" id="msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 注册成功后沿用登录页的占位分流。家长升级视训师不在此页。 -->
+    <div id="main-view" style="display:none;">
+      <div class="form-wrap">
+        <section class="home-card" aria-label="登录后首页">
+          <h1 class="title" id="home-title">家长首页（占位）</h1>
+          <div class="who">
+            <span id="role-tag" class="role-tag">家长</span>
+            <span id="who-email" class="who-email"></span>
+          </div>
+          <p class="home-note">登录已接通。练习安排下一阶段再接入。</p>
+          <button class="btn-to-login" id="logout-btn" type="button">退出</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+  var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
+  var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
+  var sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY || ANON_KEY);
+  window.sb = sb;
+  var state = { user: null, profile: null };
+  window.state = state;
+
+  function roleText(r) { return r === 'therapist' ? '视训师' : '家长'; }
+
+  function home() {
+    var profile = state.profile || { role: 'parent' };
+    var isTherapist = profile.role === 'therapist';
+    var title = document.getElementById('home-title');
+    var tag = document.getElementById('role-tag');
+    var who = document.getElementById('who-email');
+    if (title) title.textContent = isTherapist ? '视训师首页（占位）' : '家长首页（占位）';
+    if (tag) tag.textContent = roleText(profile.role);
+    if (who) who.textContent = (state.user && state.user.email) ? state.user.email : '';
+  }
+  window.home = home;
+
+  document.getElementById('register-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var password = document.getElementById('password').value;
+    var confirmPassword = document.getElementById('confirm-password').value;
+    if (password !== confirmPassword) {
+      showMsg('两次密码不一致');
+      return;
+    }
+    signUp();
+  });
+
+  document.getElementById('logout-btn').onclick = async function () {
+    await signOut();
+    var m = document.getElementById('msg');
+    if (m) { m.textContent = ''; m.className = 'msg'; }
+  };
+
+  function bindEye(btnId, inputId) {
+    var btn = document.getElementById(btnId);
+    var input = document.getElementById(inputId);
+    if (!btn || !input) return;
+    btn.addEventListener('click', function () {
+      var reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.classList.toggle('is-revealed', reveal);
+      btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+      btn.setAttribute('aria-label', reveal ? '隐藏密码' : '显示密码');
+    });
+  }
+  bindEye('toggle-password', 'password');
+  bindEye('toggle-confirm', 'confirm-password');
+
+  (async function init() {
+    try {
+      var res = await sb.auth.getSession();
+      if (res.data && res.data.session) await afterLogin(res.data.session.user);
+    } catch (e) {
+      showMsg(thrownAuthText(e));
+    }
+  })();
+</script>
+</body>
+</html>
