@@ -449,6 +449,11 @@ body {
   text-decoration: none;
 }
 
+/* 注册改成链接后，补上按钮原有的上下右内边距，字仍停在原来的位置。 */
+a#signup-btn {
+  padding: 1px 6px 1px 0.18em;
+}
+
 @media (hover: hover) {
   .btn-register:hover {
     background: var(--bg-hover);
