@@ -51,8 +51,13 @@
       var res = await sb.auth.signUp({ email: email, password: password });
       if (res.error) { showMsg('注册失败：' + errText(res.error.message)); return; }
       // 注册一律按家长。授权码升级（register_therapist）由老板后续再加，此处不调用。
-      if (res.data.session) { showMsg('注册成功，已自动登录', true); await afterLogin(res.data.user); }
-      else { showMsg('注册成功！请点「登录」进入', true); }
+      // 注册成功直接去登录页。确认邮箱开启时通常没有会话。
+      // 若响应里已有会话，先清掉本机登录态再跳转，否则 login.html 会因 getSession 进入占位首页。
+      // 登录成功后的去向（signIn → afterLogin）不改。
+      if (res.data && res.data.session) {
+        try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      }
+      w.location.href = 'login.html';
     } catch (e) {
       showMsg('注册失败：' + thrownAuthText(e));
     }
