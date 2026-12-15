@@ -1,5 +1,7 @@
 /* 春芽登录域：逻辑自仓库 js/auth.js 照抄。依赖 window.sb / window.state；afterLogin 调用 window.home（春芽页内联占位分流）。
-   适配：显隐用清空 inline display，让 login-form.css 的 flex 列继续居中；根目录 cloud 仍用 display:block。 */
+   适配：显隐用清空 inline display，让 login-form.css 的 flex 列继续居中；根目录 cloud 仍用 display:block。
+   登录页把 Chunya.routeNewUserToIdentity 设为 true 后：还没在身份选择页点过「是我」的用户去 identity.html，
+   已经点过的仍进占位首页。这个标记只写在本机 localStorage，不写 profiles.role。注册成功仍去 login.html。 */
 (function (w) {
   var T = (w.Chunya = w.Chunya || {});
 
@@ -52,8 +54,8 @@
       if (res.error) { showMsg('注册失败：' + errText(res.error.message)); return; }
       // 注册一律按家长。授权码升级（register_therapist）由老板后续再加，此处不调用。
       // 注册成功直接去登录页。确认邮箱开启时通常没有会话。
-      // 若响应里已有会话，先清掉本机登录态再跳转，否则 login.html 会因 getSession 进入占位首页。
-      // 登录成功后的去向（signIn → afterLogin）不改。
+      // 若响应里已有会话，先清掉本机登录态再跳转，否则 login.html 会因 getSession 按登录成功处理。
+      // 注册这条仍只进登录页。登录成功后的去向在 afterLogin。
       if (res.data && res.data.session) {
         try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
       }
@@ -84,10 +86,43 @@
     showLogin();
   }
 
-  // 登录后：读档案 + 分流（home 由 cloud 内联提供）
+  // 本机记下「点过是我」。不是账号角色，不写 profiles。
+  function identityChoiceKey(userId) {
+    return 'chunya.identityChoice.v1.' + userId;
+  }
+
+  function readIdentityChoice(userId) {
+    if (!userId) return null;
+    try {
+      var raw = w.localStorage.getItem(identityChoiceKey(userId));
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (data && (data.choice === 'family' || data.choice === 'trainer')) return data.choice;
+    } catch (e) {}
+    return null;
+  }
+
+  function writeIdentityChoice(userId, choice) {
+    if (!userId || (choice !== 'family' && choice !== 'trainer')) return false;
+    try {
+      w.localStorage.setItem(identityChoiceKey(userId), JSON.stringify({
+        choice: choice,
+        confirmedAt: new Date().toISOString()
+      }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // 登录后：读档案。仅登录页把新用户送去身份选择；其余页面仍进占位首页。
   async function afterLogin(user) {
     w.state.user = user;
     await loadProfile();
+    if (T.routeNewUserToIdentity && !readIdentityChoice(user && user.id)) {
+      w.location.href = 'identity.html';
+      return;
+    }
     showMain();
     if (typeof w.home === 'function') w.home();
   }
@@ -108,6 +143,8 @@
   T.signOut = signOut;
   T.afterLogin = afterLogin;
   T.loadProfile = loadProfile;
+  T.readIdentityChoice = readIdentityChoice;
+  T.writeIdentityChoice = writeIdentityChoice;
 
   // 保持原函数名可被 cloud 内联绑定： $('login-btn').onclick = signIn
   w.errText = errText;
@@ -120,4 +157,6 @@
   w.signOut = signOut;
   w.afterLogin = afterLogin;
   w.loadProfile = loadProfile;
+  w.readIdentityChoice = readIdentityChoice;
+  w.writeIdentityChoice = writeIdentityChoice;
 })(window);

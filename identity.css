@@ -1,0 +1,53 @@
+/* 身份选择：PC 画板 1280×800，跟开屏一样整张等比放进窗口。
+   不做移动端布局，窄屏另排等老板的移动稿。 */
+
+:root {
+  --bg: #F7F4EC;
+  --art-w: 1280;
+  --art-h: 800;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: #6E655A;
+  font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.fit {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#identity-canvas {
+  width: min(100vw, calc(100dvh * 1280 / 800));
+  height: min(100dvh, calc(100vw * 800 / 1280));
+  display: block;
+  background: transparent;
+}
+
+.identity-fallback {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  margin: 0;
+  text-align: center;
+}
+
+.identity-fallback a {
+  color: #688828;
+}

@@ -1,0 +1,6 @@
+@rive-app/canvas 2.60.0
+https://github.com/rive-app/rive-wasm
+License: MIT
+
+Local copy of the open-source Rive canvas runtime (rive.js and rive.wasm).
+The identity page loads these files from this folder and does not fetch the runtime from a CDN.

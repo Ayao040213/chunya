@@ -78,6 +78,9 @@
 <script src="supabase.js"></script>
 <script src="auth.js"></script>
 <script>
+  // 只有登录页把「还没点过是我」的用户送去身份选择。注册页不设这个标记。
+  Chunya.routeNewUserToIdentity = true;
+
   var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
   var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
   var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
@@ -148,9 +151,21 @@
   })();
 
   (async function init() {
+    // 身份选择页左上返回带 ?form=1。此时人还登录着，但要留在登录表单，不要再送去身份选择。
+    var stayOnForm = false;
+    try {
+      stayOnForm = new URLSearchParams(window.location.search).get('form') === '1';
+    } catch (e) {}
     try {
       var res = await sb.auth.getSession();
-      if (res.data && res.data.session) await afterLogin(res.data.session.user);
+      if (res.data && res.data.session) {
+        if (stayOnForm) {
+          state.user = res.data.session.user;
+          showLogin();
+        } else {
+          await afterLogin(res.data.session.user);
+        }
+      }
     } catch (e) {
       showMsg(thrownAuthText(e));
     }
