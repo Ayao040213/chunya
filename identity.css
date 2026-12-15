@@ -1,5 +1,6 @@
-/* 身份选择：PC 画板 1280×800，跟开屏一样整张等比放进窗口。
-   不做移动端布局，窄屏另排等老板的移动稿。 */
+/* 身份选择：宽屏沿用 PC 画板 1280×800，整张等比放进窗口。
+   视口宽度 ≤ 720px 改放移动端画板 390×844，断点与开屏 login.css 的手机布局相同。
+   两个画板都是整张等比居中，不另做网页按钮。 */
 
 :root {
   --bg: #F7F4EC;
@@ -37,6 +38,26 @@ body {
   height: min(100dvh, calc(100vw * 800 / 1280));
   display: block;
   background: transparent;
+}
+
+#identity-canvas-mobile {
+  width: min(100vw, calc(100dvh * 390 / 844));
+  height: min(100dvh, calc(100vw * 844 / 390));
+  display: block;
+  background: transparent;
+}
+
+/* 窄屏只留移动端画板，宽屏只留 PC 画板。hidden 属性在加载完成前仍会藏住画布。 */
+@media (max-width: 720px) {
+  #identity-canvas {
+    display: none !important;
+  }
+}
+
+@media (min-width: 721px) {
+  #identity-canvas-mobile {
+    display: none !important;
+  }
 }
 
 .identity-fallback {
