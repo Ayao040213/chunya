@@ -1,7 +1,8 @@
 /* 春芽登录域：逻辑自仓库 js/auth.js 照抄。依赖 window.sb / window.state；afterLogin 调用 window.home（春芽页内联占位分流）。
    适配：显隐用清空 inline display，让 login-form.css 的 flex 列继续居中；根目录 cloud 仍用 display:block。
-   登录页把 Chunya.routeNewUserToIdentity 设为 true 后：还没在身份选择页点过「是我」的用户去 identity.html，
-   已经点过的仍进占位首页。这个标记只写在本机 localStorage，不写 profiles.role。注册成功仍去 login.html。 */
+   登录页把 Chunya.routeNewUserToIdentity 设为 true 后：还没在本机记下身份选择的用户去 identity.html，
+   已经记下的仍进占位首页。PC 在松开「是我」时写入，移动端在点中「家庭」或「训练师」时写入，键相同。
+   这个标记只写在本机 localStorage，不写 profiles.role。注册成功仍去 login.html。 */
 (function (w) {
   var T = (w.Chunya = w.Chunya || {});
 
@@ -86,7 +87,7 @@
     showLogin();
   }
 
-  // 本机记下「点过是我」。不是账号角色，不写 profiles。
+  // 本机记下身份选择。不是账号角色，不写 profiles。PC 与移动端共用这一键。
   function identityChoiceKey(userId) {
     return 'chunya.identityChoice.v1.' + userId;
   }
