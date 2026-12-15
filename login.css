@@ -156,7 +156,7 @@ body {
   border-radius: 999px;
   background: var(--brand);
   color: #ffffff;
-  box-shadow: 0 4px 0 var(--brand-pressed);
+  box-shadow: 0 8px 0 var(--brand-pressed);
   font-family: var(--font-ui);
   font-weight: 700;
   font-size: 34px;
@@ -185,13 +185,13 @@ body {
 @media (hover: hover) {
   .btn-start:hover:not(:disabled) {
     background: var(--brand-pressed);
-    box-shadow: 0 4px 0 var(--brand-pressed);
+    box-shadow: 0 8px 0 var(--brand-pressed);
   }
 }
 
 .btn-start:active:not(:disabled) {
   background: var(--brand-pressed);
-  box-shadow: 0 2px 0 var(--brand-pressed);
+  box-shadow: 0 6px 0 var(--brand-pressed);
   transform: translateY(2px);
 }
 
