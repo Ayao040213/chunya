@@ -99,6 +99,9 @@
 <script src="supabase.js"></script>
 <script src="auth.js"></script>
 <script>
+  // 已登录的管理员打开本页时留在注册表单，方便查看。其他账号仍走原来的占位分流。
+  Chunya.adminSeesForm = true;
+
   var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
   var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
   var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
@@ -107,15 +110,21 @@
   var state = { user: null, profile: null };
   window.state = state;
 
-  function roleText(r) { return r === 'therapist' ? '视训师' : '家长'; }
+  function roleText(r) {
+    if (r === 'therapist') return '视训师';
+    if (r === 'admin') return '管理员';
+    return '家长';
+  }
 
   function home() {
     var profile = state.profile || { role: 'parent' };
-    var isTherapist = profile.role === 'therapist';
     var title = document.getElementById('home-title');
     var tag = document.getElementById('role-tag');
     var who = document.getElementById('who-email');
-    if (title) title.textContent = isTherapist ? '视训师首页（占位）' : '家长首页（占位）';
+    var titleText = '家长首页（占位）';
+    if (profile.role === 'therapist') titleText = '视训师首页（占位）';
+    if (profile.role === 'admin') titleText = '管理员首页（占位）';
+    if (title) title.textContent = titleText;
     if (tag) tag.textContent = roleText(profile.role);
     if (who) who.textContent = (state.user && state.user.email) ? state.user.email : '';
   }

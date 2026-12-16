@@ -69,7 +69,30 @@
             <span id="who-email" class="who-email"></span>
           </div>
           <p class="home-note">登录已接通。练习安排下一阶段再接入。</p>
+          <a class="admin-back" id="admin-back" href="login.html" hidden>返回页面清单</a>
           <button class="btn-register" id="logout-btn" type="button">退出</button>
+        </section>
+      </div>
+    </div>
+
+    <div id="admin-view" style="display:none;">
+      <div class="form-wrap">
+        <section class="home-card" aria-label="管理员页面清单">
+          <h1 class="title">页面清单</h1>
+          <div class="who">
+            <span class="role-tag">管理员</span>
+            <span id="admin-email" class="who-email"></span>
+          </div>
+          <p class="home-note">可以打开当前每个页面查看。</p>
+          <nav class="page-list" aria-label="阶段页面">
+            <a href="index.html">开屏</a>
+            <a href="login.html?form=1">登录表单</a>
+            <a href="register.html">注册</a>
+            <a href="identity.html">身份选择</a>
+            <a href="child-info.html">孩子信息</a>
+            <a href="login.html?home=1">登录后的占位首页</a>
+          </nav>
+          <button class="btn-register" id="admin-logout-btn" type="button">退出</button>
         </section>
       </div>
     </div>
@@ -79,7 +102,9 @@
 <script src="auth.js"></script>
 <script>
   // 只有登录页把还没在本机记下身份选择的用户送去身份选择。注册页不设这个标记。
+  // 管理员不走这条，登录后打开页面清单。占位首页用 ?home=1。
   Chunya.routeNewUserToIdentity = true;
+  Chunya.routeAdminToPages = true;
 
   var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
   var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
@@ -89,31 +114,58 @@
   var state = { user: null, profile: null };
   window.state = state;
 
-  function roleText(r) { return r === 'therapist' ? '视训师' : '家长'; }
+  function roleText(r) {
+    if (r === 'therapist') return '视训师';
+    if (r === 'admin') return '管理员';
+    return '家长';
+  }
 
   // 占位分流：不接 renderParentHome / renderTherapistHome。
   function home() {
     var profile = state.profile || { role: 'parent' };
-    var isTherapist = profile.role === 'therapist';
     var title = document.getElementById('home-title');
     var tag = document.getElementById('role-tag');
     var who = document.getElementById('who-email');
-    if (title) title.textContent = isTherapist ? '视训师首页（占位）' : '家长首页（占位）';
+    var back = document.getElementById('admin-back');
+    var titleText = '家长首页（占位）';
+    if (profile.role === 'therapist') titleText = '视训师首页（占位）';
+    if (profile.role === 'admin') titleText = '管理员首页（占位）';
+    if (title) title.textContent = titleText;
     if (tag) tag.textContent = roleText(profile.role);
     if (who) who.textContent = (state.user && state.user.email) ? state.user.email : '';
+    if (back) back.hidden = profile.role !== 'admin';
   }
   window.home = home;
+
+  // 管理员登录后的落点。?home=1 看占位首页，其余看页面清单。
+  function showAdminPages() {
+    var homePreview = false;
+    try {
+      homePreview = new URLSearchParams(window.location.search).get('home') === '1';
+    } catch (e) {}
+    if (homePreview) {
+      showMain();
+      home();
+      return;
+    }
+    var who = document.getElementById('admin-email');
+    if (who) who.textContent = (state.user && state.user.email) ? state.user.email : '';
+    showAdmin();
+  }
+  window.showAdminPages = showAdminPages;
 
   document.getElementById('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     signIn();
   });
   document.getElementById('login-btn').onclick = signIn;
-  document.getElementById('logout-btn').onclick = async function () {
+  async function logoutToForm() {
     await signOut();
     var m = document.getElementById('msg');
     if (m) { m.textContent = ''; m.className = 'msg'; }
-  };
+  }
+  document.getElementById('logout-btn').onclick = logoutToForm;
+  document.getElementById('admin-logout-btn').onclick = logoutToForm;
 
   (function () {
     var btn = document.getElementById('peek-password');
