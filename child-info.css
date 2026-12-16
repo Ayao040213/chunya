@@ -93,7 +93,8 @@ body {
   caret-color: #5C5348;
 }
 
-/* 自定义胶囊：画板 x 579–664，y 448–490。未选中时透出文件里的「自定义」。 */
+/* 自定义胶囊：画板 x 579–664，y 448–490。未选中时透出文件里的「自定义」。
+   数字用 Bold 19px。对照年龄按钮上的 3：字形高 14px，竖笔约 2px，和按钮一致。 */}
 .custom-input {
   left: calc(579 / 1280 * 100%);
   top: calc(448 / 800 * 100%);
@@ -101,6 +102,7 @@ body {
   height: calc(43 / 800 * 100%);
   border-radius: 999px;
   text-align: center;
+  font-weight: 700;
   color: transparent;
   caret-color: transparent;
 }

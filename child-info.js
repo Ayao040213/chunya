@@ -10,8 +10,9 @@
 (function (w) {
   var ART_W = 1280;
   var ART_H = 800;
-  // 「自定义」三个字在画板上大约各占 16px，和年龄数字同一套字号、颜色 #5C5348。
+  // 名字框仍用 16px Regular。自定义数字单独对齐年龄按钮上的字形。
   var TEXT_PX = 16;
+  var CUSTOM_TEXT_PX = 19;
   // 点自定义后视图模型 selectedAge 变成 13。
   var CUSTOM_AGE = 13;
   // 字形大约 x 38–93、y 40–55。热区留边，右缘停在 logo（约从 x 112 起）左边。
@@ -82,9 +83,8 @@
   function fitType(canvas, nameInput, customInput) {
     var h = canvas.getBoundingClientRect().height;
     if (!h) return;
-    var size = (TEXT_PX * h / ART_H) + 'px';
-    nameInput.style.fontSize = size;
-    customInput.style.fontSize = size;
+    nameInput.style.fontSize = (TEXT_PX * h / ART_H) + 'px';
+    customInput.style.fontSize = (CUSTOM_TEXT_PX * h / ART_H) + 'px';
     nameInput.style.lineHeight = nameInput.getBoundingClientRect().height + 'px';
     customInput.style.lineHeight = customInput.getBoundingClientRect().height + 'px';
   }
