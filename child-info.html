@@ -8,7 +8,11 @@
 </head>
 <body>
   <div class="fit">
-    <canvas id="child-info-canvas" width="1280" height="800" hidden aria-label="孩子信息"></canvas>
+    <div class="stage">
+      <canvas id="child-info-canvas" width="1280" height="800" hidden aria-label="孩子信息"></canvas>
+      <input id="child-name" class="art-input name-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="名字" hidden>
+      <input id="child-custom-age" class="art-input custom-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off" spellcheck="false" aria-label="自定义年龄" hidden>
+    </div>
     <p class="child-info-fallback" id="child-info-fallback" hidden>
       画面没有加载出来。
       <a href="identity.html">返回身份选择</a>

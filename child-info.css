@@ -1,7 +1,32 @@
-/* 孩子信息：沿用画板 1280×800，整张等比放进窗口。不另做网页按钮。 */
+/* 孩子信息：沿用画板 1280×800，整张等比放进窗口。
+   名字和自定义年龄是叠在画板原框上的透明输入，不另画框。 */
 
 :root {
   --bg: #F7F4EC;
+}
+
+@font-face {
+  font-family: "GenSenRounded2";
+  src: url("fonts/GenSenRounded2-R.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenSenRounded2";
+  src: url("fonts/GenSenRounded2-B.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenSenRounded2";
+  src: url("fonts/GenSenRounded2-H.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 * {
@@ -29,11 +54,61 @@ body {
   background: var(--bg);
 }
 
-#child-info-canvas {
+.stage {
+  position: relative;
   width: min(100vw, calc(100dvh * 1280 / 800));
   height: min(100dvh, calc(100vw * 800 / 1280));
+}
+
+#child-info-canvas {
+  width: 100%;
+  height: 100%;
   display: block;
   background: transparent;
+}
+
+.art-input {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* 名字框：画板 x 579–998，y 236–291。字号对齐「自定义」三个字的宽度。 */
+.name-input {
+  left: calc(579 / 1280 * 100%);
+  top: calc(236 / 800 * 100%);
+  width: calc(420 / 1280 * 100%);
+  height: calc(56 / 800 * 100%);
+  padding-left: calc(28 / 1280 * 100%);
+  padding-right: calc(28 / 1280 * 100%);
+  color: #5C5348;
+  caret-color: #5C5348;
+}
+
+/* 自定义胶囊：画板 x 579–664，y 448–490。未选中时透出文件里的「自定义」。 */
+.custom-input {
+  left: calc(579 / 1280 * 100%);
+  top: calc(448 / 800 * 100%);
+  width: calc(86 / 1280 * 100%);
+  height: calc(43 / 800 * 100%);
+  border-radius: 999px;
+  text-align: center;
+  color: transparent;
+  caret-color: transparent;
+}
+
+.custom-input.is-selected {
+  color: #fff;
+  caret-color: #fff;
+  background: #98C058;
 }
 
 .child-info-fallback {

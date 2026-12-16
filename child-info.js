@@ -5,12 +5,18 @@
    左上「返回」回 identity.html，不回登录页，也不退出登录。
    文件里没有返回用的视图模型属性，「← 返回」按下时画面也不变，所以按画板上这块字的位置接点击。
    「确定」只用文件自己的 confirmDown / confirmHover，不跳页，不把名字或年龄写进数据库。
-   ViewModel1 没有名字属性。状态机没有焦点节点，点名字和点自定义后网页运行时都不会打开文字输入。 */
+   状态机没有焦点节点，ViewModel1 也没有名字，文件自己接不上键盘。
+   名字和自定义年龄是叠在原框上的透明输入：自定义只留数字，选中时盖住「自定义」三个字。 */
 (function (w) {
   var ART_W = 1280;
   var ART_H = 800;
+  // 「自定义」三个字在画板上大约各占 16px，和年龄数字同一套字号、颜色 #5C5348。
+  var TEXT_PX = 16;
+  // 点自定义后视图模型 selectedAge 变成 13。
+  var CUSTOM_AGE = 13;
   // 字形大约 x 38–93、y 40–55。热区留边，右缘停在 logo（约从 x 112 起）左边。
   var BACK = { x0: 12, y0: 16, x1: 104, y1: 76 };
+  var CUSTOM_HIT = { x: 622, y: 469 };
 
   function resize(r) {
     r.resizeDrawingSurfaceToCanvas();
@@ -60,9 +66,76 @@
     });
   }
 
-  function wire(r) {
+  function forwardTap(canvas, artX, artY) {
+    var rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var clientX = rect.left + (artX / ART_W) * rect.width;
+    var clientY = rect.top + (artY / ART_H) * rect.height;
+    canvas.dispatchEvent(new MouseEvent('mousedown', {
+      bubbles: true, cancelable: true, clientX: clientX, clientY: clientY, button: 0, buttons: 1
+    }));
+    canvas.dispatchEvent(new MouseEvent('mouseup', {
+      bubbles: true, cancelable: true, clientX: clientX, clientY: clientY, button: 0, buttons: 0
+    }));
+  }
+
+  function fitType(canvas, nameInput, customInput) {
+    var h = canvas.getBoundingClientRect().height;
+    if (!h) return;
+    var size = (TEXT_PX * h / ART_H) + 'px';
+    nameInput.style.fontSize = size;
+    customInput.style.fontSize = size;
+    nameInput.style.lineHeight = nameInput.getBoundingClientRect().height + 'px';
+    customInput.style.lineHeight = customInput.getBoundingClientRect().height + 'px';
+  }
+
+  function digitsOnly(value) {
+    return String(value || '').replace(/\D/g, '');
+  }
+
+  function wireInputs(canvas, vmi) {
+    var nameInput = document.getElementById('child-name');
+    var customInput = document.getElementById('child-custom-age');
+    if (!nameInput || !customInput) return;
+    nameInput.value = '';
+    customInput.value = '';
+    nameInput.hidden = false;
+    customInput.hidden = false;
+
+    function fit() { fitType(canvas, nameInput, customInput); }
+    fit();
+    w.addEventListener('resize', fit);
+
+    var selected = vmi && vmi.number('selectedAge');
+    function customChosen() {
+      return !!(selected && selected.value === CUSTOM_AGE);
+    }
+    function paintCustom() {
+      var show = customChosen() || document.activeElement === customInput;
+      customInput.classList.toggle('is-selected', show);
+    }
+    if (selected && selected.on) selected.on(paintCustom);
+
+    customInput.addEventListener('beforeinput', function (event) {
+      if (event.data && /\D/.test(event.data)) event.preventDefault();
+    });
+    customInput.addEventListener('input', function () {
+      var digits = digitsOnly(customInput.value);
+      if (digits !== customInput.value) customInput.value = digits;
+    });
+    customInput.addEventListener('pointerdown', function () {
+      forwardTap(canvas, CUSTOM_HIT.x, CUSTOM_HIT.y);
+    });
+    customInput.addEventListener('focus', paintCustom);
+    customInput.addEventListener('blur', function () {
+      w.requestAnimationFrame(paintCustom);
+    });
+  }
+
+  function wire(r, canvas) {
     var vmi = r.viewModelInstance;
     if (!vmi) showFallback();
+    wireInputs(canvas, vmi);
   }
 
   function useRuntime() {
@@ -87,7 +160,7 @@
       }),
       onLoad: function () {
         canvas.hidden = false;
-        wire(r);
+        wire(r, canvas);
         wireBack(canvas);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });
