@@ -143,7 +143,8 @@ body {
 
 /* 登录表单与登录后占位页共用这一列；显隐由 auth.js 清掉 inline display */
 #login-view,
-#main-view {
+#main-view,
+#admin-view {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
@@ -528,4 +529,76 @@ a#signup-btn {
     height: 52px;
     font-size: 17px;
   }
+}
+
+/* 管理员页面清单。文字链接，不改登录/注册按钮。 */
+.page-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.page-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--input-bg);
+  color: var(--text-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.page-list a:link,
+.page-list a:visited {
+  color: var(--text-title);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .page-list a:hover {
+    background: var(--bg-hover);
+  }
+}
+
+.page-list a:active {
+  background: var(--bg-hover);
+}
+
+.page-list a:focus-visible {
+  outline: 3px solid var(--brand-ghost);
+  outline-offset: 3px;
+}
+
+.admin-back {
+  margin: 0 0 16px;
+  color: var(--brand-ghost);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.admin-back:link,
+.admin-back:visited {
+  color: var(--brand-ghost);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .admin-back:hover {
+    text-decoration: underline;
+  }
+}
+
+.admin-back:focus-visible {
+  outline: 3px solid var(--brand-ghost);
+  outline-offset: 4px;
 }

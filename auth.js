@@ -2,7 +2,9 @@
    适配：显隐用清空 inline display，让 login-form.css 的 flex 列继续居中；根目录 cloud 仍用 display:block。
    登录页把 Chunya.routeNewUserToIdentity 设为 true 后：还没在本机记下身份选择的用户去 identity.html，
    已经记下的仍进占位首页。PC 在松开「是我」时写入，移动端在点中「家庭」或「训练师」时写入，键相同。
-   这个标记只写在本机 localStorage，不写 profiles.role。注册成功仍去 login.html。 */
+   这个标记只写在本机 localStorage，不写 profiles.role。注册成功仍去 login.html。
+   管理员看 profiles.role === 'admin'，不看本机身份选择。登录页设 routeAdminToPages 后改走页面清单；
+   注册页设 adminSeesForm 后留在注册表单。其他角色的跳转不动。 */
 (function (w) {
   var T = (w.Chunya = w.Chunya || {});
 
@@ -29,14 +31,28 @@
     return errText(msg) || '网络连接失败，请检查网络后重试';
   }
 
+  function hideAdminView() {
+    var admin = document.getElementById('admin-view');
+    if (admin) admin.style.display = 'none';
+  }
+
   function showLogin() {
     $('login-view').style.display = '';
     $('main-view').style.display = 'none';
+    hideAdminView();
   }
 
   function showMain() {
     $('login-view').style.display = 'none';
     $('main-view').style.display = '';
+    hideAdminView();
+  }
+
+  function showAdmin() {
+    $('login-view').style.display = 'none';
+    $('main-view').style.display = 'none';
+    var admin = document.getElementById('admin-view');
+    if (admin) admin.style.display = '';
   }
 
   function showMsg(text, ok) {
@@ -116,10 +132,24 @@
     }
   }
 
-  // 登录后：读档案。仅登录页把新用户送去身份选择；其余页面仍进占位首页。
+  function isAdmin() {
+    return !!(w.state.profile && w.state.profile.role === 'admin');
+  }
+
+  // 登录后：读档案。管理员不走新用户身份选择。
+  // 注册页要看表单时设 adminSeesForm；登录页设 routeAdminToPages，由页面打开清单或占位首页。
+  // 其他角色仍只在登录页、且本机还没记下身份选择时去 identity.html，已经记下的进占位首页。
   async function afterLogin(user) {
     w.state.user = user;
     await loadProfile();
+    if (isAdmin() && T.adminSeesForm) {
+      showLogin();
+      return;
+    }
+    if (isAdmin() && T.routeAdminToPages && typeof w.showAdminPages === 'function') {
+      w.showAdminPages();
+      return;
+    }
     if (T.routeNewUserToIdentity && !readIdentityChoice(user && user.id)) {
       w.location.href = 'identity.html';
       return;
@@ -138,6 +168,8 @@
   T.thrownAuthText = thrownAuthText;
   T.showLogin = showLogin;
   T.showMain = showMain;
+  T.showAdmin = showAdmin;
+  T.isAdmin = isAdmin;
   T.showMsg = showMsg;
   T.signUp = signUp;
   T.signIn = signIn;
@@ -152,6 +184,8 @@
   w.thrownAuthText = thrownAuthText;
   w.showLogin = showLogin;
   w.showMain = showMain;
+  w.showAdmin = showAdmin;
+  w.isAdmin = isAdmin;
   w.showMsg = showMsg;
   w.signUp = signUp;
   w.signIn = signIn;
