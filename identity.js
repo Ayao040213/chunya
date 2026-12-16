@@ -1,15 +1,18 @@
 /* 身份选择页。宽屏用 assets/identity-select.riv 的 Artboard 1 / State Machine 1（1280×800）。
    视口宽度 ≤ 720px 用 assets/identity-select-mobile.riv 的 Artboard 1 / State Machine 1（390×844）。
-   网页只读视图模型，不另画界面，不跳到下一页，不改 profiles.role。
+   网页只读视图模型，不另画界面，不改 profiles.role。
 
    PC：IdentityVM。Selected 0 未选，1 家庭，2 训练师
    （文件里点爸爸/孩子/妈妈都会变成 1，点训练师变成 2）。
    「是我」按下时 Down 为 true，松开变 false。未选时不记。
    左上返回按下时 BackDown 为 true，松开后回到登录表单（login.html?form=1），不退出登录。
-   点「是我」只把 family / trainer 记在本机。
+   松开「是我」时把 family / trainer 记在本机，键是 chunya.identityChoice.v1.<用户 id>。
+   写下之前如果这个键还不存在，并且这次记下的是 family，才去 child-info.html。
+   已经有 family 或 trainer 的人留在本页。记下 trainer 也不去孩子信息页。
 
    移动端：IdentityMobileVM。没有「是我」。
    点「家庭」或「训练师」后 familySelected / trainerSelected 变为 true，当时就把同一套本机记录写下。
+   移动端不进孩子信息页。
    返回看 backDown，松开后同样去 login.html?form=1，不退出登录。 */
 (function (w) {
   var FAMILY = 1;
@@ -65,7 +68,12 @@
       var choice = choiceFromSelected(selected.value);
       var user = w.state && w.state.user;
       if (!choice || !user || typeof w.writeIdentityChoice !== 'function') return;
-      w.writeIdentityChoice(user.id, choice);
+      var prior = typeof w.readIdentityChoice === 'function' ? w.readIdentityChoice(user.id) : null;
+      if (!w.writeIdentityChoice(user.id, choice)) return;
+      if (!prior && choice === 'family') {
+        left = true;
+        w.location.href = 'child-info.html';
+      }
     });
   }
 
