@@ -1,6 +1,6 @@
 /* 身份选择页。宽屏用 assets/identity-select.riv 的 Artboard 1 / State Machine 1（1280×800）。
    视口宽度 ≤ 720px 用 assets/identity-select-mobile.riv 的 Artboard 1 / State Machine 1（390×844）。
-   网页只读视图模型，不另画界面，不改 profiles.role。
+   网页不改 profiles.role。
 
    PC：IdentityVM。Selected 0 未选，1 家庭，2 训练师
    （文件里点爸爸/孩子/妈妈都会变成 1，点训练师变成 2）。
@@ -9,9 +9,9 @@
    写下之前如果这个键还不存在：记下 family 去 child-info.html，记下 trainer 去 trainer-invite.html。
    已经有 family 或 trainer 的人留在本页。
 
-   移动端：IdentityMobileVM。没有「是我」。
-   点「家庭」或「训练师」后 familySelected / trainerSelected 变为 true，当时就把同一套本机记录写下。
-   移动端不进孩子信息页，也不进训练师邀请码页。
+   移动端：没有「是我」。两枚绿色按钮改用网页原生按钮（identity.css / identity.html），
+   和 PC 的「是我」同一套悬停、按下反馈；点「家庭」或「训练师」就把同一套本机记录写下，
+   并在该按钮上显示选中描边。移动端不进孩子信息页，也不进训练师邀请码页。
 
    PC 和移动端的左上返回都改用网页统一的单箭头按钮（back-button.css）。
    点击它进 login.html?form=1，留在登录表单，不退出登录；画板里旧的 BackDown 不再使用。 */
@@ -97,19 +97,25 @@
       showFallback();
       return;
     }
-    var familySelected = vmi.boolean('familySelected');
-    var trainerSelected = vmi.boolean('trainerSelected');
-    if (!familySelected || !trainerSelected) {
+    var choices = document.getElementById('identity-mobile-choices');
+    if (!choices) {
       showFallback();
       return;
     }
-
-    familySelected.on(function (selected) {
-      if (selected) rememberMobileChoice('family');
+    var buttons = choices.querySelectorAll('.mobile-choice');
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener('click', function () {
+        var choice = button.getAttribute('data-choice');
+        if (choice !== 'family' && choice !== 'trainer') return;
+        rememberMobileChoice(choice);
+        Array.prototype.forEach.call(buttons, function (other) {
+          var selected = other === button;
+          other.classList.toggle('is-selected', selected);
+          other.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+      });
     });
-    trainerSelected.on(function (selected) {
-      if (selected) rememberMobileChoice('trainer');
-    });
+    choices.hidden = false;
   }
 
   function useRuntime() {

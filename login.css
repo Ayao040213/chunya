@@ -143,7 +143,9 @@ body {
   white-space: nowrap;
 }
 
-/* 846,521 → 1257,605 */
+/* 846,521 → 1257,605
+   绿色主按钮统一交互（与身份选择「是我」相同）：静息面 #98C058、底 #88A858 露 8px；
+   悬停面不变，只把底边加重为 #688828；按下整颗面下移 4px，底边剩 4px、仍为 #688828。 */
 .btn-start {
   left: 846px;
   top: 521px;
@@ -184,15 +186,14 @@ body {
 
 @media (hover: hover) {
   .btn-start:hover:not(:disabled) {
-    background: var(--brand-pressed);
     box-shadow: 0 8px 0 var(--brand-ghost);
   }
 }
 
 .btn-start:active:not(:disabled) {
-  background: var(--brand-pressed);
-  box-shadow: 0 6px 0 var(--brand-pressed);
-  transform: translateY(2px);
+  background: var(--brand);
+  box-shadow: 0 4px 0 var(--brand-ghost);
+  transform: translateY(4px);
 }
 
 .btn-start:focus-visible {

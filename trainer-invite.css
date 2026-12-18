@@ -94,6 +94,78 @@ body {
   caret-color: #5C5348;
 }
 
+/* 确定：Rive 原来那套按钮会整面加深、只下移 2px，不符合全站统一的绿色主按钮规则。
+   网页在原位置接一个原生按钮，按身份选择「是我」的交互：
+   静息面 #98C058、底 #88A858 露 8px；悬停面不变，只把底边加重为 #688828；
+   按下时面和「确定」一起下移 4px，底边剩 4px、仍为 #688828。
+   外层米白底挡住画板里的旧按钮；几何和字号随 1280×800 画板等比缩放。 */
+.invite-confirm-layer {
+  position: absolute;
+  z-index: 2;
+  left: calc(605 / 1280 * 100cqw);
+  top: calc(432 / 800 * 100cqh);
+  width: calc(428 / 1280 * 100cqw);
+  height: calc(80 / 800 * 100cqh);
+  background: #F7F4EC;
+}
+
+.invite-confirm-layer[hidden] {
+  display: none;
+}
+
+.invite-confirm-button {
+  position: absolute;
+  left: calc(4 / 1280 * 100cqw);
+  top: calc(4 / 800 * 100cqh);
+  width: calc(420 / 1280 * 100cqw);
+  height: calc(64 / 800 * 100cqh);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(32 / 800 * 100cqh);
+  background: #98C058;
+  box-shadow: 0 calc(8 / 800 * 100cqh) 0 #88A858;
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.invite-confirm-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(2 / 800 * 100cqh);
+  color: #ffffff;
+  font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: calc(20 / 800 * 100cqh);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .invite-confirm-button:hover:not(:disabled) {
+    box-shadow: 0 calc(8 / 800 * 100cqh) 0 #688828;
+  }
+}
+
+.invite-confirm-button:active:not(:disabled) {
+  background: #98C058;
+  box-shadow: 0 calc(4 / 800 * 100cqh) 0 #688828;
+  transform: translateY(calc(4 / 800 * 100cqh));
+}
+
+.invite-confirm-button:focus-visible {
+  outline: 3px solid #688828;
+  outline-offset: 4px;
+}
+
 .trainer-invite-fallback {
   position: absolute;
   left: 24px;

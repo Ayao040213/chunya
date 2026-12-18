@@ -1,9 +1,9 @@
 /* 注册页按钮与密码眼睛。
    壳、输入框、顶栏沿用 login-form.css，避免改登录页视觉。
    主钮 / 幽灵钮的悬停和按下对照注册 1.0 画板：
-   主钮静息面 #98C058、厚度 #88A858 露出 6px；
-   悬停面加深为 #88A858、厚度改 #688828，仍露出 6px；
-   按下时面和字下移 2px，厚度层停在原地，露出 4px。
+   主钮与其他绿色按钮统一，交互对照身份选择「是我」：
+   静息面 #98C058、底 #88A858 露 8px；悬停面不变，只把底边加重为 #688828；
+   按下时面和字下移 4px，底边剩 4px、仍为 #688828。
    幽灵钮悬停内填 #EBE4D6；按下时描边、内填和字一起下移 2px，底边厚度不动。 */
 
 .btn-signup,
@@ -30,7 +30,7 @@
   border: none;
   background: #98C058;
   color: #ffffff;
-  box-shadow: 0 6px 0 #88A858;
+  box-shadow: 0 8px 0 #88A858;
   letter-spacing: 0.18em;
   padding-left: 0.18em;
 }
@@ -42,15 +42,13 @@
 
 @media (hover: hover) {
   .btn-signup:hover:not(:disabled) {
-    background: #88A858;
-    box-shadow: 0 6px 0 #688828;
+    box-shadow: 0 8px 0 #688828;
   }
 }
 
 .btn-signup:active:not(:disabled) {
-  background: #88A858;
   box-shadow: 0 4px 0 #688828;
-  transform: translateY(2px);
+  transform: translateY(4px);
 }
 
 .btn-to-login {

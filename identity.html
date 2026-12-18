@@ -12,6 +12,14 @@
     <div class="stage art-stage">
       <canvas id="identity-canvas" width="1280" height="800" hidden aria-label="选择身份"></canvas>
       <canvas id="identity-canvas-mobile" width="390" height="844" hidden aria-label="选择身份"></canvas>
+      <div class="mobile-choices" id="identity-mobile-choices" hidden>
+        <div class="mobile-choice-slot mobile-choice-slot-family">
+          <button class="mobile-choice" type="button" data-choice="family" aria-pressed="false"><span>家庭</span></button>
+        </div>
+        <div class="mobile-choice-slot mobile-choice-slot-trainer">
+          <button class="mobile-choice" type="button" data-choice="trainer" aria-pressed="false"><span>训练师</span></button>
+        </div>
+      </div>
       <div class="art-back art-back-identity" id="identity-back" hidden>
         <a class="back-link" href="login.html?form=1" aria-label="返回登录">←</a>
       </div>

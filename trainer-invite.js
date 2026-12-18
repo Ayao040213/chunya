@@ -4,8 +4,8 @@
    未登录回登录页，和身份选择页一样。
    左上返回是网页统一的单箭头按钮（back-button.css），点击回 identity.html，不回登录页，也不退出登录。
    画板里旧的「← 返回」由网页返回区替换，不再按坐标接画板的点击。
-   「确定」的悬停、按下由文件自己的监听器改 confirmHovered / confirmPressed，并驱动状态机；
-   网页不手动改这两个值。
+   文件自己的确定按钮只到旧规则（悬停整面加深）；网页在原位置换成原生按钮，
+   按全站绿色主按钮统一规则显示悬停和按下，旧 Rive 按钮由米白底挡住、不再接收点击。
    邀请码是叠在原框上的透明输入：输入框里不放提示字、不另画框。
    兑换要在数据库核对且通过后的去向未定，本页不提交邀请码、不写 profiles.role。 */
 (function (w) {
@@ -24,6 +24,11 @@
   function showBack() {
     var back = document.getElementById('trainer-invite-back');
     if (back) back.hidden = false;
+  }
+
+  function showConfirm() {
+    var layer = document.getElementById('trainer-confirm-layer');
+    if (layer) layer.hidden = false;
   }
 
   function fitType(canvas, input) {
@@ -75,6 +80,7 @@
       onLoad: function () {
         canvas.hidden = false;
         showBack();
+        showConfirm();
         wire(r, canvas);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });
