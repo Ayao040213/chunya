@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>训练师 · 春芽</title>
   <link rel="stylesheet" href="trainer-invite.css">
+  <link rel="stylesheet" href="back-button.css">
 </head>
 <body>
   <div class="fit">
-    <div class="stage">
+    <div class="stage art-stage">
       <canvas id="trainer-invite-canvas" width="1280" height="800" hidden aria-label="训练师邀请码"></canvas>
       <input id="invite-code" class="art-input invite-input" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="邀请码" hidden>
+      <div class="art-back art-back-compact" id="trainer-invite-back" hidden>
+        <a class="back-link" href="identity.html" aria-label="返回身份选择">←</a>
+      </div>
     </div>
     <p class="trainer-invite-fallback" id="trainer-invite-fallback" hidden>
       画面没有加载出来。

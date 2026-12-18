@@ -1,0 +1,115 @@
+/* 全站统一的返回键：静息只显示一个箭头「←」。
+   悬停和按下时出现浅米色圆底，不改箭头字形；登录页是这套样式的来源。
+   Rive 页面把同一个按钮叠在画板左上角，用它替换画板里旧的「← 返回」字图。 */
+
+.back-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--text-body, #6E655A);
+  font-family: var(--font-ui, "GenSenRounded2", "源泉圆体", "Yuanti SC", "YouYuan", "PingFang SC",
+    "Hiragino Maru Gothic ProN", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.back-link:link,
+.back-link:visited {
+  color: var(--text-body, #6E655A);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .back-link:hover {
+    background: var(--bg-hover, #EBE4D6);
+    color: var(--text-title, #5C5348);
+  }
+}
+
+.back-link:active {
+  background: var(--bg-hover, #EBE4D6);
+  color: var(--text-title, #5C5348);
+}
+
+.back-link:focus-visible {
+  outline: 3px solid var(--brand-ghost, #688828);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .back-link {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
+
+/* Rive 页：箭头随 1280×800 画板等比缩放，和画板里的 logo 对齐。
+   art-back 的米白底只负责挡掉旧画板里的「← 返回」及旧悬停反馈，
+   让整个左上区域不再响应 Rive 的旧返回。可点的部分仍是里面的 .back-link。 */
+.art-stage {
+  container-type: size;
+}
+
+.art-back {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  background: var(--bg, #F7F4EC);
+}
+
+.art-back[hidden] {
+  display: none;
+}
+
+.art-back .back-link {
+  height: calc(36 / 800 * 100cqh);
+  padding: 0 calc(10 / 800 * 100cqh);
+  font-size: calc(15 / 800 * 100cqh);
+}
+
+/* 身份选择（PC）：按钮中心与 logo 同高，位置和登录页一致。 */
+.art-back-identity {
+  top: calc(28 / 800 * 100cqh);
+  left: calc(12 / 1280 * 100cqw);
+  width: calc(96 / 1280 * 100cqw);
+  height: calc(48 / 800 * 100cqh);
+  padding-left: calc(16 / 1280 * 100cqw);
+}
+
+/* 孩子信息、训练师邀请码：这两张画板的 logo 更靠上，箭头跟各自 logo 居中对齐。 */
+.art-back-compact {
+  top: calc(18 / 800 * 100cqh);
+  left: calc(12 / 1280 * 100cqw);
+  width: calc(96 / 1280 * 100cqw);
+  height: calc(40 / 800 * 100cqh);
+  padding-left: calc(16 / 1280 * 100cqw);
+}
+
+/* 身份选择（移动端 390×844）：沿用登录页手机断点的 34px 高、14px 字。 */
+@media (max-width: 720px) {
+  .art-back-identity {
+    top: calc(14 / 844 * 100cqh);
+    left: calc(8 / 390 * 100cqw);
+    width: calc(104 / 390 * 100cqw);
+    height: calc(48 / 844 * 100cqh);
+    padding-left: calc(12 / 390 * 100cqw);
+  }
+
+  .art-back-identity .back-link {
+    height: calc(34 / 844 * 100cqh);
+    padding: 0 calc(8 / 844 * 100cqh);
+    font-size: calc(14 / 844 * 100cqh);
+  }
+}
