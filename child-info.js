@@ -4,7 +4,8 @@
    未登录回登录页，和身份选择页一样。
    左上返回是网页统一的单箭头按钮（back-button.css），点击回 identity.html，不回登录页，也不退出登录。
    画板里旧的「← 返回」由网页返回区替换，不再按坐标接画板的点击。
-   「确定」只用文件自己的 confirmDown / confirmHover，不跳页，不把名字或年龄写进数据库。
+   「确定」是叠在原按钮位置上的原生按钮，补上画板没有的按下反馈。
+   它仍然不跳页，不把名字或年龄写进数据库；通过后的去向等老板定。
    状态机没有焦点节点，ViewModel1 也没有名字，文件自己接不上键盘。
    名字和自定义年龄是叠在原框上的透明输入：自定义只留数字，选中时盖住「自定义」三个字。 */
 (function (w) {
@@ -29,6 +30,11 @@
   function showBack() {
     var back = document.getElementById('child-info-back');
     if (back) back.hidden = false;
+  }
+
+  function showConfirm() {
+    var layer = document.getElementById('child-confirm-layer');
+    if (layer) layer.hidden = false;
   }
 
   function forwardTap(canvas, artX, artY) {
@@ -125,6 +131,7 @@
       onLoad: function () {
         canvas.hidden = false;
         showBack();
+        showConfirm();
         wire(r, canvas);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });
