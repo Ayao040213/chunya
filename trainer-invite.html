@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>训练师 · 春芽</title>
+  <link rel="stylesheet" href="trainer-invite.css">
+</head>
+<body>
+  <div class="fit">
+    <div class="stage">
+      <canvas id="trainer-invite-canvas" width="1280" height="800" hidden aria-label="训练师邀请码"></canvas>
+      <input id="invite-code" class="art-input invite-input" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="邀请码" hidden>
+    </div>
+    <p class="trainer-invite-fallback" id="trainer-invite-fallback" hidden>
+      画面没有加载出来。
+      <a href="identity.html">返回身份选择</a>
+    </p>
+  </div>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script src="vendor/rive/rive.js"></script>
+<script>
+  var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
+  var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
+  window.sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY || ANON_KEY);
+  window.state = { user: null, profile: null };
+</script>
+<script src="trainer-invite.js"></script>
+</body>
+</html>

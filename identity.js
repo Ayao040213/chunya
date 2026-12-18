@@ -7,12 +7,12 @@
    「是我」按下时 Down 为 true，松开变 false。未选时不记。
    左上返回按下时 BackDown 为 true，松开后回到登录表单（login.html?form=1），不退出登录。
    松开「是我」时把 family / trainer 记在本机，键是 chunya.identityChoice.v1.<用户 id>。
-   写下之前如果这个键还不存在，并且这次记下的是 family，才去 child-info.html。
-   已经有 family 或 trainer 的人留在本页。记下 trainer 也不去孩子信息页。
+   写下之前如果这个键还不存在：记下 family 去 child-info.html，记下 trainer 去 trainer-invite.html。
+   已经有 family 或 trainer 的人留在本页。
 
    移动端：IdentityMobileVM。没有「是我」。
    点「家庭」或「训练师」后 familySelected / trainerSelected 变为 true，当时就把同一套本机记录写下。
-   移动端不进孩子信息页。
+   移动端不进孩子信息页，也不进训练师邀请码页。
    返回看 backDown，松开后同样去 login.html?form=1，不退出登录。 */
 (function (w) {
   var FAMILY = 1;
@@ -73,6 +73,11 @@
       if (!prior && choice === 'family') {
         left = true;
         w.location.href = 'child-info.html';
+        return;
+      }
+      if (!prior && choice === 'trainer') {
+        left = true;
+        w.location.href = 'trainer-invite.html';
       }
     });
   }
