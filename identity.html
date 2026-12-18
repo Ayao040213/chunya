@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>选择身份 · 春芽</title>
   <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="back-button.css">
 </head>
 <body>
   <div class="fit">
-    <canvas id="identity-canvas" width="1280" height="800" hidden aria-label="选择身份"></canvas>
-    <canvas id="identity-canvas-mobile" width="390" height="844" hidden aria-label="选择身份"></canvas>
+    <div class="stage art-stage">
+      <canvas id="identity-canvas" width="1280" height="800" hidden aria-label="选择身份"></canvas>
+      <canvas id="identity-canvas-mobile" width="390" height="844" hidden aria-label="选择身份"></canvas>
+      <div class="art-back art-back-identity" id="identity-back" hidden>
+        <a class="back-link" href="login.html?form=1" aria-label="返回登录">←</a>
+      </div>
+    </div>
     <p class="identity-fallback" id="identity-fallback" hidden>
       画面没有加载出来。
       <a href="login.html?form=1">返回登录</a>

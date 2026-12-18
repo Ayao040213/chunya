@@ -5,7 +5,6 @@
    PC：IdentityVM。Selected 0 未选，1 家庭，2 训练师
    （文件里点爸爸/孩子/妈妈都会变成 1，点训练师变成 2）。
    「是我」按下时 Down 为 true，松开变 false。未选时不记。
-   左上返回按下时 BackDown 为 true，松开后回到登录表单（login.html?form=1），不退出登录。
    松开「是我」时把 family / trainer 记在本机，键是 chunya.identityChoice.v1.<用户 id>。
    写下之前如果这个键还不存在：记下 family 去 child-info.html，记下 trainer 去 trainer-invite.html。
    已经有 family 或 trainer 的人留在本页。
@@ -13,7 +12,9 @@
    移动端：IdentityMobileVM。没有「是我」。
    点「家庭」或「训练师」后 familySelected / trainerSelected 变为 true，当时就把同一套本机记录写下。
    移动端不进孩子信息页，也不进训练师邀请码页。
-   返回看 backDown，松开后同样去 login.html?form=1，不退出登录。 */
+
+   PC 和移动端的左上返回都改用网页统一的单箭头按钮（back-button.css）。
+   点击它进 login.html?form=1，留在登录表单，不退出登录；画板里旧的 BackDown 不再使用。 */
 (function (w) {
   var FAMILY = 1;
   var TRAINER = 2;
@@ -34,6 +35,11 @@
     if (fallback) fallback.hidden = false;
   }
 
+  function showBack() {
+    var back = document.getElementById('identity-back');
+    if (back) back.hidden = false;
+  }
+
   function wire(r) {
     var vmi = r.viewModelInstance;
     if (!vmi) {
@@ -42,21 +48,8 @@
     }
     var selected = vmi.number('Selected');
     var down = vmi.boolean('Down');
-    var backDown = vmi.boolean('BackDown');
     var buttonDown = false;
-    var backArmed = false;
     var left = false;
-
-    backDown.on(function (pressed) {
-      if (pressed) {
-        backArmed = true;
-        return;
-      }
-      if (!backArmed || left) return;
-      backArmed = false;
-      left = true;
-      w.location.href = 'login.html?form=1';
-    });
 
     down.on(function (pressed) {
       if (pressed) {
@@ -106,30 +99,16 @@
     }
     var familySelected = vmi.boolean('familySelected');
     var trainerSelected = vmi.boolean('trainerSelected');
-    var backDown = vmi.boolean('backDown');
-    if (!familySelected || !trainerSelected || !backDown) {
+    if (!familySelected || !trainerSelected) {
       showFallback();
       return;
     }
-    var backArmed = false;
-    var left = false;
 
     familySelected.on(function (selected) {
       if (selected) rememberMobileChoice('family');
     });
     trainerSelected.on(function (selected) {
       if (selected) rememberMobileChoice('trainer');
-    });
-
-    backDown.on(function (pressed) {
-      if (pressed) {
-        backArmed = true;
-        return;
-      }
-      if (!backArmed || left) return;
-      backArmed = false;
-      left = true;
-      w.location.href = 'login.html?form=1';
     });
   }
 
@@ -155,6 +134,7 @@
       }),
       onLoad: function () {
         canvas.hidden = false;
+        showBack();
         wire(r);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });
@@ -182,6 +162,7 @@
       }),
       onLoad: function () {
         canvas.hidden = false;
+        showBack();
         wireMobile(r);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });

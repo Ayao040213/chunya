@@ -33,22 +33,33 @@ body {
   background: var(--bg);
 }
 
-#identity-canvas {
+.stage {
+  position: relative;
   width: min(100vw, calc(100dvh * 1280 / 800));
   height: min(100dvh, calc(100vw * 800 / 1280));
+}
+
+#identity-canvas {
+  width: 100%;
+  height: 100%;
   display: block;
   background: transparent;
 }
 
 #identity-canvas-mobile {
-  width: min(100vw, calc(100dvh * 390 / 844));
-  height: min(100dvh, calc(100vw * 844 / 390));
+  width: 100%;
+  height: 100%;
   display: block;
   background: transparent;
 }
 
 /* 窄屏只留移动端画板，宽屏只留 PC 画板。hidden 属性在加载完成前仍会藏住画布。 */
 @media (max-width: 720px) {
+  .stage {
+    width: min(100vw, calc(100dvh * 390 / 844));
+    height: min(100dvh, calc(100vw * 844 / 390));
+  }
+
   #identity-canvas {
     display: none !important;
   }

@@ -2,8 +2,8 @@
    只从 PC 身份选择进入：本机还没有 chunya.identityChoice.v1.<用户 id> 时，第一次松开「是我」
    且记下的是 family。已经记过身份的人不进这页。训练师不进这页。移动端不进这页。
    未登录回登录页，和身份选择页一样。
-   左上「返回」回 identity.html，不回登录页，也不退出登录。
-   文件里没有返回用的视图模型属性，「← 返回」按下时画面也不变，所以按画板上这块字的位置接点击。
+   左上返回是网页统一的单箭头按钮（back-button.css），点击回 identity.html，不回登录页，也不退出登录。
+   画板里旧的「← 返回」由网页返回区替换，不再按坐标接画板的点击。
    「确定」只用文件自己的 confirmDown / confirmHover，不跳页，不把名字或年龄写进数据库。
    状态机没有焦点节点，ViewModel1 也没有名字，文件自己接不上键盘。
    名字和自定义年龄是叠在原框上的透明输入：自定义只留数字，选中时盖住「自定义」三个字。 */
@@ -15,8 +15,6 @@
   var CUSTOM_TEXT_PX = 19;
   // 点自定义后视图模型 selectedAge 变成 13。
   var CUSTOM_AGE = 13;
-  // 字形大约 x 38–93、y 40–55。热区留边，右缘停在 logo（约从 x 112 起）左边。
-  var BACK = { x0: 12, y0: 16, x1: 104, y1: 76 };
   var CUSTOM_HIT = { x: 622, y: 469 };
 
   function resize(r) {
@@ -28,43 +26,9 @@
     if (fallback) fallback.hidden = false;
   }
 
-  function artboardPoint(canvas, event) {
-    var rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * ART_W,
-      y: ((event.clientY - rect.top) / rect.height) * ART_H
-    };
-  }
-
-  function inBack(canvas, event) {
-    var point = artboardPoint(canvas, event);
-    if (!point) return false;
-    return point.x >= BACK.x0 && point.x <= BACK.x1 && point.y >= BACK.y0 && point.y <= BACK.y1;
-  }
-
-  function wireBack(canvas) {
-    var armed = false;
-    var left = false;
-
-    canvas.addEventListener('pointerdown', function (event) {
-      if (left) return;
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
-      armed = inBack(canvas, event);
-    });
-
-    w.addEventListener('pointerup', function (event) {
-      if (!armed || left) return;
-      var hit = inBack(canvas, event);
-      armed = false;
-      if (!hit) return;
-      left = true;
-      w.location.href = 'identity.html';
-    });
-
-    w.addEventListener('pointercancel', function () {
-      armed = false;
-    });
+  function showBack() {
+    var back = document.getElementById('child-info-back');
+    if (back) back.hidden = false;
   }
 
   function forwardTap(canvas, artX, artY) {
@@ -160,8 +124,8 @@
       }),
       onLoad: function () {
         canvas.hidden = false;
+        showBack();
         wire(r, canvas);
-        wireBack(canvas);
         w.requestAnimationFrame(function () { resize(r); });
         w.addEventListener('resize', function () { resize(r); });
       },
