@@ -53,6 +53,16 @@ body {
   background: transparent;
 }
 
+.mobile-choices {
+  display: none;
+}
+
+@media (hover: hover) and (max-width: 720px) {
+  .mobile-choice:hover:not(:disabled) {
+    box-shadow: 0 calc(8 / 844 * 100cqh) 0 #688828;
+  }
+}
+
 /* 窄屏只留移动端画板，宽屏只留 PC 画板。hidden 属性在加载完成前仍会藏住画布。 */
 @media (max-width: 720px) {
   .stage {
@@ -62,6 +72,82 @@ body {
 
   #identity-canvas {
     display: none !important;
+  }
+
+  /* 移动端两枚绿色选择按钮改用网页原生按钮，和 PC「是我」同一套交互：
+     静息面 #98C058、底 #88A858 露 8px；悬停面不变，只把底边加重为 #688828；
+     按下整颗面下移 4px，底边剩 4px、仍为 #688828。
+     米白 slot 挡住画板里旧按钮（旧悬停会整面加深，不符合新规则）；选中描边保留。 */
+  .mobile-choices {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+  }
+
+  .mobile-choices[hidden] {
+    display: none;
+  }
+
+  .mobile-choice-slot {
+    position: absolute;
+    left: calc(50 / 390 * 100cqw);
+    width: calc(290 / 390 * 100cqw);
+    height: calc(76 / 844 * 100cqh);
+    background: var(--bg);
+  }
+
+  .mobile-choice-slot-family {
+    top: calc(332 / 844 * 100cqh);
+  }
+
+  .mobile-choice-slot-trainer {
+    top: calc(471 / 844 * 100cqh);
+  }
+
+  .mobile-choice {
+    position: absolute;
+    left: calc(5 / 390 * 100cqw);
+    top: calc(4 / 844 * 100cqh);
+    width: calc(280 / 390 * 100cqw);
+    height: calc(60 / 844 * 100cqh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 0 0 calc(6 / 390 * 100cqw);
+    border: calc(3 / 390 * 100cqw) solid transparent;
+    border-radius: calc(30 / 390 * 100cqw);
+    background: #98C058;
+    color: #ffffff;
+    box-shadow: 0 calc(8 / 844 * 100cqh) 0 #88A858;
+    font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(152 / 7 / 390 * 100cqw);
+    font-weight: 700;
+    letter-spacing: calc(6 / 390 * 100cqw);
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .mobile-choice.is-selected {
+    border-color: #688828;
+  }
+
+  .mobile-choice:active:not(:disabled) {
+    background: #98C058;
+    box-shadow: 0 calc(4 / 844 * 100cqh) 0 #688828;
+    transform: translateY(calc(4 / 844 * 100cqh));
+  }
+
+  .mobile-choice:focus-visible {
+    outline: 3px solid #688828;
+    outline-offset: 4px;
   }
 }
 

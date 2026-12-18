@@ -324,7 +324,9 @@ body {
   margin-top: 0;
 }
 
-/* 主钮 · 实心 Flat 2.0（同 PR#12：悬停加深、不上浮） */
+/* 主钮 · 绿色主按钮统一交互（与身份选择「是我」相同）。
+   静息面 #98C058、底 #88A858 露 8px；悬停面不变，只把底边加重为 #688828；
+   按下整颗面下移 4px，底边剩 4px、仍为 #688828。 */
 .btn-login {
   display: inline-flex;
   align-items: center;
@@ -351,15 +353,14 @@ body {
 
 @media (hover: hover) {
   .btn-login:hover:not(:disabled) {
-    background: var(--brand-pressed);
     box-shadow: 0 8px 0 var(--brand-ghost);
   }
 }
 
 .btn-login:active:not(:disabled) {
-  background: var(--brand-pressed);
-  box-shadow: 0 6px 0 var(--brand-pressed);
-  transform: translateY(2px);
+  background: var(--brand);
+  box-shadow: 0 4px 0 var(--brand-ghost);
+  transform: translateY(4px);
 }
 
 .btn-login:focus-visible {

@@ -114,9 +114,10 @@ body {
 }
 
 /* 确定：Rive 画板只有静息和悬停，按下时 confirmDown 会变 true，但没有按键画面。
-   网页在原来的位置接一个原生按钮，补上绿色主按钮的按下反馈：
-   悬停面 #88A858、底 #688828；按下时按钮面和「确定」一起下移 2px，底边从 8px 剩 6px。
-   外层米白底挡住画板里原来不会下沉的按钮；几何尺寸随 1280×800 画板等比缩放。 */
+   网页在原来的位置接一个原生按钮，按全站绿色主按钮统一规则（对照身份选择「是我」）：
+   静息面 #98C058、底 #88A858 露 8px；悬停面不变，只把底边加重为 #688828；
+   按下时按钮面和「确定」一起下移 4px，底边剩 4px、仍为 #688828。
+   外层米白底挡住画板里原来的按钮；几何尺寸随 1280×800 画板等比缩放。 */
 .confirm-layer {
   position: absolute;
   z-index: 2;
@@ -136,32 +137,28 @@ body {
   left: calc(4 / 1280 * 100cqw);
   top: calc(4 / 800 * 100cqh);
   width: calc(420 / 1280 * 100cqw);
-  height: calc(72 / 800 * 100cqh);
+  height: calc(64 / 800 * 100cqh);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: calc(36 / 800 * 100cqh);
-  background: #88A858;
+  border-radius: calc(32 / 800 * 100cqh);
+  background: #98C058;
+  box-shadow: 0 calc(8 / 800 * 100cqh) 0 #88A858;
   font: inherit;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .confirm-face {
-  position: absolute;
-  left: 0;
-  top: 0;
   width: 100%;
-  height: calc(64 / 72 * 100%);
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding-top: calc(3 / 800 * 100cqh);
-  border-radius: calc(32 / 800 * 100cqh);
-  background: #98C058;
   color: #ffffff;
   font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
   /* 字号按 Rive 原字图的两字宽高和字距校准，padding-top 让字心落在原基线。 */
@@ -170,26 +167,18 @@ body {
   letter-spacing: 0;
   line-height: 1;
   pointer-events: none;
-  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 @media (hover: hover) {
   .confirm-button:hover:not(:disabled) {
-    background: #688828;
-  }
-
-  .confirm-button:hover:not(:disabled) .confirm-face {
-    background: #88A858;
+    box-shadow: 0 calc(8 / 800 * 100cqh) 0 #688828;
   }
 }
 
 .confirm-button:active:not(:disabled) {
-  background: #688828;
-}
-
-.confirm-button:active:not(:disabled) .confirm-face {
-  background: #88A858;
-  transform: translateY(calc(2 / 800 * 100cqh));
+  background: #98C058;
+  box-shadow: 0 calc(4 / 800 * 100cqh) 0 #688828;
+  transform: translateY(calc(4 / 800 * 100cqh));
 }
 
 .confirm-button:focus-visible {

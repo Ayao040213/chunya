@@ -12,6 +12,11 @@
     <div class="stage art-stage">
       <canvas id="trainer-invite-canvas" width="1280" height="800" hidden aria-label="训练师邀请码"></canvas>
       <input id="invite-code" class="art-input invite-input" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="邀请码" hidden>
+      <div class="invite-confirm-layer" id="trainer-confirm-layer" hidden>
+        <button class="invite-confirm-button" id="trainer-confirm" type="button">
+          <span class="invite-confirm-face">确定</span>
+        </button>
+      </div>
       <div class="art-back art-back-compact" id="trainer-invite-back" hidden>
         <a class="back-link" href="identity.html" aria-label="返回身份选择">←</a>
       </div>
