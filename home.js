@@ -209,6 +209,7 @@
     var tasks = Array.isArray(data.today_tasks) ? data.today_tasks : [];
     var pending = tasks.filter(function (task) { return !task.completed; });
     var active = pending[0] || null;
+    var todayDone = tasks.length > 0 && pending.length === 0;
     var summaryHTML = '';
     var buttonHTML = '';
     if (active) {
@@ -236,7 +237,9 @@
       '<div class="dash-grid">' +
         '<section class="card today-card" aria-labelledby="today-title"><h2 class="card-title" id="today-title">今日训练</h2>' +
           '<div class="today-summary">' + summaryHTML + '</div>' + buttonHTML +
-          '<img class="today-mascot" src="assets/home-sprout.png" width="142" height="190" alt="">' +
+          '<img class="today-mascot' + (todayDone ? ' is-celebrating' : '') + '" src="assets/' +
+            (todayDone ? 'home-sprout-celebrate.png' : 'home-sprout.png') + '" width="142" height="190" alt="' +
+            (todayDone ? '春芽举手庆祝今天的训练完成' : '') + '">' +
         '</section>' +
         '<section class="card child-card" aria-label="我的孩子"><p class="child-subtitle">我的孩子</p>' +
           '<p class="child-name">' + esc(childName) + ' · ' + esc(data.child.age) + '岁</p>' +
