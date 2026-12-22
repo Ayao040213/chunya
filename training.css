@@ -1,0 +1,27 @@
+/* 训练进行页：从今天的任务进入，完成时把记录写回数据库。 */
+.training-shell { max-width: 900px; margin: 0 auto; padding: 34px 28px 70px; }
+.training-top { display: flex; align-items: center; gap: 12px; }
+.training-back { text-decoration: none; }
+.training-logo { height: 48px; width: auto; }
+.training-card { margin-top: 34px; padding: 38px 40px 42px; background: var(--mist); border: 2px solid var(--stroke); border-radius: 32px; }
+.training-kicker { margin: 0 0 8px; color: var(--deep); font-size: 18px; line-height: 1.5; }
+.training-card h1 { margin: 0; color: var(--title); font-size: 34px; line-height: 1.4; overflow-wrap: anywhere; }
+.training-desc { margin: 20px 0 0; color: var(--text); font-size: 21px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.training-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; color: var(--text); font-size: 18px; line-height: 1.6; }
+.training-timer-box { margin-top: 28px; padding: 22px 24px; background: var(--bg); border-radius: 24px; text-align: center; }
+.training-timer-label { margin: 0; color: var(--sub); font-size: 17px; }
+.training-timer { margin: 4px 0 0; color: var(--title); font-size: 56px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.training-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
+.training-actions .btn-small { min-width: 190px; min-height: 60px; font-size: 23px; border-radius: 30px; }
+.training-msg { margin: 14px 0 0; min-height: 28px; color: var(--deep); font-size: 18px; line-height: 1.6; }
+.training-msg.err { color: var(--danger); }
+.training-done { margin-top: 28px; padding: 24px; border-radius: 24px; background: var(--bg); color: var(--title); font-size: 21px; line-height: 1.7; }
+.training-back-link { display: inline-block; margin-top: 22px; color: var(--deep); font-size: 19px; text-decoration: underline; }
+@media (max-width: 640px) {
+  .training-shell { padding: 22px 16px 56px; }
+  .training-card { margin-top: 24px; padding: 26px 22px 30px; border-radius: 26px; }
+  .training-card h1 { font-size: 28px; }
+  .training-desc { font-size: 19px; }
+  .training-timer { font-size: 46px; }
+  .training-actions .btn-small { min-width: 160px; }
+}

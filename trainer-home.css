@@ -1,0 +1,14 @@
+/* 训练师工作台补充样式。基础色板、按钮和卡片沿用 home.css。 */
+.trainer-head .brand-line { text-decoration: none; }
+.trainer-head .head-tools { padding-top: 0; }
+.trainer-code { margin: 6px 0 0; color: var(--text); font-size: 18px; line-height: 1.6; }
+.trainer-code strong { color: var(--title); letter-spacing: .06em; }
+.trainer-family > h2 { overflow-wrap: anywhere; }
+.trainer-pending { color: var(--sub); }
+.trainer-done { color: var(--deep); font-weight: 700; }
+.trainer-empty { margin-top: 18px; }
+.assign-box .field { margin-top: 12px; }
+.assign-box summary::-webkit-details-marker { color: var(--deep); }
+.trainer-note { margin: 14px 0 0; color: var(--sub); font-size: 16px; line-height: 1.65; }
+.trainer-task-date { flex: none; color: var(--text); }
+.trainer-task-main { flex: 1; min-width: 160px; }

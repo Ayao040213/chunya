@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>训练师工作台 · 春芽</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="trainer-home.css">
+</head>
+<body>
+  <div class="trainer-shell">
+    <header class="trainer-head">
+      <a class="brand-line" href="trainer-home.html" aria-label="训练师工作台首页">
+        <img src="assets/chunya_logo.png" alt="春芽">
+      </a>
+      <div class="head-tools"><button class="logout-link" type="button" data-logout>退出登录</button></div>
+    </header>
+    <main id="trainer-main">
+      <div class="loading-mask" role="status">正在打开训练师工作台…</div>
+    </main>
+  </div>
+  <p class="toast" id="trainer-toast" role="status" aria-live="polite" hidden></p>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+  var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
+  var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
+  window.sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY || ANON_KEY);
+  window.state = { user: null, profile: null };
+</script>
+<script src="trainer-home.js"></script>
+</body>
+</html>
