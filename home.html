@@ -8,11 +8,7 @@
 </head>
 <body>
   <div class="home-app" id="home-app">
-    <!-- 宽屏左栏使用老板导出的 Rive 文件。右侧真实数据区在它上方用原生网页呈现。 -->
-    <div class="rive-rail" aria-hidden="true">
-      <canvas id="home-rive" width="1280" height="800"></canvas>
-    </div>
-
+    <!-- 左栏和右侧都用原生 HTML/CSS，确保文字在 Windows 缩放、高分屏下都和正文一样清晰。 -->
     <nav class="keyboard-nav" aria-label="家庭主页导航（键盘）">
       <a href="#home">首页</a>
       <a href="#daily">每日训练</a>
@@ -54,7 +50,6 @@
 
 <script src="supabase.js"></script>
 <script src="auth.js"></script>
-<script src="vendor/rive/rive.js"></script>
 <script>
   var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
   var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';

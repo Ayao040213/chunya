@@ -1,5 +1,5 @@
-/* 家庭主页。桌面宽屏的左栏由导出的 Rive 文件呈现，右侧是可读写真实数据的原生页面。
-   窄屏隐藏 Rive，改用同一套设计风格的原生导航和纵向卡片。 */
+/* 家庭主页。左侧导航、右侧数据区都是原生 HTML/CSS，文字在任意缩放下都清晰。
+   宽屏铺满视口，窄屏改为纵向卡片和顶部导航。 */
 
 @font-face {
   font-family: "ChunyaRounded";
@@ -39,7 +39,6 @@ a { color: inherit; }
 [hidden] { display: none !important; }
 
 .home-app { position: relative; min-height: 100dvh; background: var(--bg); }
-.rive-rail { display: none; }
 .mobile-nav { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: var(--mist); border-bottom: 2px solid var(--stroke); position: sticky; top: 0; z-index: 20; }
 .mobile-nav a { flex: none; text-decoration: none; padding: 8px 16px; border: 2px solid transparent; border-radius: 999px; color: var(--text); font-size: 16px; line-height: 1.4; }
 .mobile-nav a.active { color: var(--deep); border-color: var(--deep); font-weight: 700; background: var(--bg); }
@@ -210,18 +209,11 @@ a { color: inherit; }
 }
 
 @media (min-width: 1280px) {
-  .home-app { display: block; width: 100%; height: 100dvh; min-height: 0; margin: 0; overflow: hidden; }
-  .rive-rail { display: block; position: absolute; left: 0; top: 0; width: 240px; height: 100%; overflow: hidden; z-index: 1; background: var(--mist); }
-  #home-rive { display: block; width: 1280px; height: 800px; visibility: hidden; }
-  #home-rive.loaded { visibility: visible; }
-  .native-rail { display: none; }
-  .home-main { position: absolute; left: 240px; right: 0; top: 0; width: auto; height: 100dvh; min-height: 0; overflow-y: auto; z-index: 2; }
+  .home-app { height: 100dvh; min-height: 0; overflow: hidden; }
+  .native-rail { height: 100dvh; min-height: 0; }
+  .home-main { height: 100dvh; min-height: 0; overflow-y: auto; }
   .home-main::-webkit-scrollbar { width: 8px; }
   .home-main::-webkit-scrollbar-thumb { background: var(--stroke); border-radius: 8px; }
-  .home-app.rive-failed { display: flex; overflow: visible; }
-  .home-app.rive-failed .rive-rail { display: none; }
-  .home-app.rive-failed .native-rail { display: flex; flex: 0 0 240px; }
-  .home-app.rive-failed .home-main { position: static; width: auto; flex: 1 1 auto; height: auto; min-height: 800px; overflow: visible; }
 }
 
 @media (max-width: 1279px) {
