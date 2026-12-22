@@ -529,6 +529,18 @@ a#signup-btn {
   outline-offset: 3px;
 }
 
+@media (min-width: 720px) {
+  .admin-pages-card {
+    max-width: 680px;
+  }
+
+  .admin-pages-card .page-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+}
+
 .admin-back {
   margin: 0 0 16px;
   color: var(--brand-ghost);
