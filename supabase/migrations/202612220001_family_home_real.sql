@@ -214,8 +214,13 @@ begin
     raise exception '这个家庭已经绑定了其他视训师';
   end if;
 
-  insert into public.chunya_trainer_links(trainer_id, family_id)
-  values (v_uid, v_family.id);
+  begin
+    insert into public.chunya_trainer_links(trainer_id, family_id)
+    values (v_uid, v_family.id);
+  exception when unique_violation then
+    -- 两个训练师同时输入同一个家庭 ID 时，只有一个能成功。
+    raise exception '这个家庭已经绑定了其他视训师';
+  end;
 
   select * into v_child from public.chunya_children where family_id = v_family.id;
   return jsonb_build_object(
@@ -270,7 +275,7 @@ begin
 
   select * into v_child from public.chunya_children where family_id = v_family.id;
 
-  select nullif(btrim(p.name), '')
+  select coalesce(nullif(btrim(p.name), ''), '视训师')
     into v_trainer_name
     from public.chunya_trainer_links l
     join public.profiles p on p.id = l.trainer_id
