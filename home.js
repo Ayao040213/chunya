@@ -1,6 +1,6 @@
 /* 家庭主页真实数据层。
-   右侧所有名字、日期、家庭 ID、训练任务、本周足迹、最近记录都来自 Supabase RPC；
-   宽屏的 Rive 文件只负责左栏的视觉和鼠标反馈。窄屏用原生导航。 */
+   左右两栏都是原生 HTML/CSS，文字随浏览器和系统缩放清晰渲染；
+   所有名字、日期、家庭 ID、训练任务、本周足迹、最近记录来自 Supabase RPC。 */
 (function (w, d) {
   'use strict';
 
@@ -13,7 +13,7 @@
     { id: 'growth', label: '芽芽成长' },
     { id: 'shop', label: '春日商店' }
   ];
-  var state = { user: null, profile: null, data: null, route: 'home', rive: null, toastTimer: null };
+  var state = { user: null, profile: null, data: null, route: 'home', toastTimer: null };
   var main = d.getElementById('home-main');
 
   function $(id) { return d.getElementById(id); }
@@ -72,12 +72,6 @@
     return ROUTES.some(function (r) { return r.id === raw; }) ? raw : 'home';
   }
 
-  function navigate(route) {
-    if (!ROUTES.some(function (r) { return r.id === route; })) route = 'home';
-    if (routeFromHash() === route && w.location.hash) render();
-    else w.location.hash = route;
-  }
-
   function setActiveNav(route) {
     var links = d.querySelectorAll('[data-route]');
     Array.prototype.forEach.call(links, function (link) {
@@ -85,67 +79,6 @@
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
-    });
-  }
-
-  function syncRiveSelection() {
-    if (!state.rive || !state.rive.viewModelInstance) return;
-    var index = ROUTES.map(function (r) { return r.id; }).indexOf(state.route);
-    try {
-      state.rive.viewModelInstance.number('selectedItem').value = index < 0 ? 0 : index;
-    } catch (e) {}
-  }
-
-  function initRive() {
-    var canvas = $('home-rive');
-    if (!canvas || !w.rive) {
-      var app = $('home-app');
-      if (app) app.classList.add('rive-failed');
-      return;
-    }
-    try {
-      w.rive.RuntimeLoader.setWasmUrl('vendor/rive/rive.wasm');
-      w.rive.RuntimeLoader.setWasmFallbackUrl(null);
-      w.rive.RuntimeLoader.setWasmThreadsUrl(null);
-      var instance = null;
-      var options = {
-        src: 'assets/family-home.riv',
-        canvas: canvas,
-        autoplay: true,
-        autoBind: true,
-        artboard: '家庭主页',
-        stateMachine: 'State Machine 1',
-        layout: new w.rive.Layout({ fit: w.rive.Fit.Contain, alignment: w.rive.Alignment.Center }),
-        onLoad: function () {
-          state.rive = instance;
-          canvas.classList.add('loaded');
-          if (instance && instance.resizeDrawingSurfaceToCanvas) {
-            w.requestAnimationFrame(function () { instance.resizeDrawingSurfaceToCanvas(); });
-          }
-          syncRiveSelection();
-        },
-        onLoadError: function () {
-          var app = $('home-app');
-          if (app) app.classList.add('rive-failed');
-        }
-      };
-      instance = new w.rive.Rive(options);
-    } catch (e) {
-      var app = $('home-app');
-      if (app) app.classList.add('rive-failed');
-    }
-
-    canvas.addEventListener('click', function (event) {
-      var rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var x = (event.clientX - rect.left) * 1280 / rect.width;
-      var y = (event.clientY - rect.top) * 800 / rect.height;
-      if (x < 24 || x > 216) return;
-      var index = Math.floor((y - 148) / 64);
-      if (index < 0 || index > 6) return;
-      var top = 148 + index * 64;
-      if (y < top || y > top + 56) return;
-      navigate(ROUTES[index].id);
     });
   }
 
@@ -394,7 +327,6 @@
   function render() {
     state.route = routeFromHash();
     setActiveNav(state.route);
-    syncRiveSelection();
     if (!state.data) return;
     var data = state.data;
     var html = '';
@@ -516,7 +448,6 @@
         }
       } catch (e) {}
       state.data = await callRpc('chunya_get_home');
-      initRive();
       render();
       var flash = null;
       try {
