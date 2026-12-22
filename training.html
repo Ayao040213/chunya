@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正在训练 · 春芽</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="training.css">
+</head>
+<body>
+  <div class="training-shell">
+    <header class="training-top">
+      <a class="back-link training-back" href="home.html#home" aria-label="返回家庭主页">←</a>
+      <img src="assets/chunya_logo.png" alt="春芽" class="training-logo">
+    </header>
+    <main id="training-main">
+      <div class="loading-mask" role="status">正在准备训练…</div>
+    </main>
+  </div>
+  <p class="toast" id="training-toast" role="status" aria-live="polite" hidden></p>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+  var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
+  var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
+  window.sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY || ANON_KEY);
+  window.state = { user: null, profile: null };
+</script>
+<script src="training.js"></script>
+</body>
+</html>

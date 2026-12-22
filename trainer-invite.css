@@ -166,6 +166,19 @@ body {
   outline-offset: 4px;
 }
 
+.invite-msg {
+  position: absolute;
+  left: calc(605 / 1280 * 100cqw);
+  top: calc(526 / 800 * 100cqh);
+  width: calc(428 / 1280 * 100cqw);
+  margin: 0;
+  color: #C45C3A;
+  font-family: "GenSenRounded2", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: calc(17 / 800 * 100cqh);
+  line-height: 1.5;
+  text-align: center;
+}
+
 .trainer-invite-fallback {
   position: absolute;
   left: 24px;

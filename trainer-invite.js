@@ -55,6 +55,59 @@
       return;
     }
     wireInput(canvas);
+    wireRedeem();
+  }
+
+  function setInviteMsg(text, ok) {
+    var msg = document.getElementById('trainer-invite-msg');
+    if (!msg) return;
+    msg.textContent = text;
+    msg.style.color = ok ? '#688828' : '#C45C3A';
+  }
+
+  async function redeem() {
+    var input = document.getElementById('invite-code');
+    var button = document.getElementById('trainer-confirm');
+    if (!input || !button) return;
+    var code = input.value.trim();
+    if (!code) {
+      setInviteMsg('请输入邀请码');
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    setInviteMsg('正在核对邀请码……', true);
+    try {
+      var res = await w.sb.rpc('chunya_redeem_invite', { p_code: code });
+      if (res.error) throw res.error;
+      setInviteMsg('邀请码通过，正在进入训练师工作台……', true);
+      w.setTimeout(function () { w.location.replace('trainer-home.html'); }, 350);
+    } catch (e) {
+      var msg = (e && e.message) || '兑换失败，请稍后再试。';
+      var codeName = e && e.code;
+      if (codeName === 'PGRST202' || /could not find the function|schema cache/i.test(msg)) {
+        msg = '邀请码兑换功能还没有启用，请先在 Supabase 执行家庭主页迁移。';
+      } else if (/Failed to fetch|NetworkError/i.test(msg)) {
+        msg = '网络连接失败，请检查网络后再试。';
+      } else if (typeof w.Chunya.errText === 'function') {
+        msg = w.Chunya.errText(msg);
+      }
+      setInviteMsg(msg, false);
+      button.disabled = false;
+    }
+  }
+
+  function wireRedeem() {
+    var button = document.getElementById('trainer-confirm');
+    var input = document.getElementById('invite-code');
+    if (!button || !input) return;
+    button.addEventListener('click', redeem);
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        redeem();
+      }
+    });
   }
 
   function useRuntime() {

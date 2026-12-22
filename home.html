@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭主页 · 春芽</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <div class="home-app" id="home-app">
+    <!-- 宽屏左栏使用老板导出的 Rive 文件。右侧真实数据区在它上方用原生网页呈现。 -->
+    <div class="rive-rail" aria-hidden="true">
+      <canvas id="home-rive" width="1280" height="800"></canvas>
+    </div>
+
+    <nav class="keyboard-nav" aria-label="家庭主页导航（键盘）">
+      <a href="#home">首页</a>
+      <a href="#daily">每日训练</a>
+      <a href="#plan">训练计划</a>
+      <a href="#records">训练记录</a>
+      <a href="#family">我的家庭</a>
+      <a href="#growth">芽芽成长</a>
+      <a href="#shop">春日商店</a>
+    </nav>
+
+    <aside class="native-rail" aria-label="家庭主页导航">
+      <img class="native-brand" src="assets/chunya_logo.png" alt="春芽">
+      <nav class="native-nav">
+        <a href="#home" data-route="home">首页</a>
+        <a href="#daily" data-route="daily">每日训练</a>
+        <a href="#plan" data-route="plan">训练计划</a>
+        <a href="#records" data-route="records">训练记录</a>
+        <a href="#family" data-route="family">我的家庭</a>
+        <a href="#growth" data-route="growth">芽芽成长</a>
+        <a href="#shop" data-route="shop">春日商店</a>
+      </nav>
+    </aside>
+
+    <nav class="mobile-nav" aria-label="家庭主页导航">
+      <a href="#home" data-route="home">首页</a>
+      <a href="#daily" data-route="daily">每日训练</a>
+      <a href="#plan" data-route="plan">训练计划</a>
+      <a href="#records" data-route="records">训练记录</a>
+      <a href="#family" data-route="family">我的家庭</a>
+      <a href="#growth" data-route="growth">芽芽成长</a>
+      <a href="#shop" data-route="shop">春日商店</a>
+    </nav>
+
+    <main class="home-main" id="home-main">
+      <div class="loading-mask" role="status">正在打开你的家庭空间…</div>
+    </main>
+  </div>
+  <p class="toast" id="home-toast" role="status" aria-live="polite" hidden></p>
+
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script src="vendor/rive/rive.js"></script>
+<script>
+  var SUPABASE_URL = 'https://omrhgookelxcdunwcxon.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcmhnb29rZWx4Y2R1bndjeG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTY3NzQsImV4cCI6MjExMjIzMjc3NH0.bwjsmRLjeWLoi0C8126_ZPB5CxBM0ZuLcjT6xpG89Zc';
+  var PUBLISHABLE_KEY = 'sb_publishable_qbYXeDzLfzpTfzh0_RD55w_HImxvVaZ';
+  window.sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY || ANON_KEY);
+  window.state = { user: null, profile: null };
+</script>
+<script src="home.js"></script>
+</body>
+</html>

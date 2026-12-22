@@ -150,8 +150,18 @@
       w.showAdminPages();
       return;
     }
-    if (T.routeNewUserToIdentity && !readIdentityChoice(user && user.id)) {
+    var savedIdentity = readIdentityChoice(user && user.id);
+    if (T.routeNewUserToIdentity && !savedIdentity) {
       w.location.href = 'identity.html';
+      return;
+    }
+    // 已经确认过身份并登录的账号进入真实页面，不再停在占位首页。
+    if (savedIdentity === 'family') {
+      w.location.replace('home.html#home');
+      return;
+    }
+    if (savedIdentity === 'trainer') {
+      w.location.replace(w.state.profile && w.state.profile.role === 'therapist' ? 'trainer-home.html' : 'trainer-invite.html');
       return;
     }
     showMain();

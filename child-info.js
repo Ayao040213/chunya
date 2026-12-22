@@ -5,7 +5,8 @@
    左上返回是网页统一的单箭头按钮（back-button.css），点击回 identity.html，不回登录页，也不退出登录。
    画板里旧的「← 返回」由网页返回区替换，不再按坐标接画板的点击。
    「确定」是叠在原按钮位置上的原生按钮，补上画板没有的按下反馈。
-   它仍然不跳页，不把名字或年龄写进数据库；通过后的去向等老板定。
+   点「确定」调用数据库函数 chunya_save_child：保存孩子名字、年龄并生成/复用家庭 ID，
+   成功后进入真实家庭主页 home.html#home。失败时停在原页提示，不把未保存当成成功。
    状态机没有焦点节点，ViewModel1 也没有名字，文件自己接不上键盘。
    名字和自定义年龄是叠在原框上的透明输入：自定义只留数字，选中时盖住「自定义」三个字。 */
 (function (w) {
@@ -106,6 +107,60 @@
     var vmi = r.viewModelInstance;
     if (!vmi) showFallback();
     wireInputs(canvas, vmi);
+    wireSave(vmi);
+  }
+
+  function setChildMsg(text, ok) {
+    var msg = document.getElementById('child-info-msg');
+    if (!msg) return;
+    msg.textContent = text;
+    msg.style.color = ok ? '#688828' : '#C45C3A';
+  }
+
+  async function saveChild(vmi) {
+    var button = document.getElementById('child-confirm');
+    var nameInput = document.getElementById('child-name');
+    var customInput = document.getElementById('child-custom-age');
+    if (!button || !nameInput || !customInput || !vmi) return;
+    var name = nameInput.value.trim();
+    var picked = Number(vmi.number('selectedAge').value || 0);
+    var age = picked;
+    if (picked === CUSTOM_AGE) age = parseInt(customInput.value, 10);
+    if (!name || name.length > 20) {
+      setChildMsg('请先填写 1 到 20 个字的名字');
+      nameInput.focus();
+      return;
+    }
+    if (!Number.isInteger(age) || age < 1 || age > 18) {
+      setChildMsg('请选择孩子年龄');
+      if (picked === CUSTOM_AGE) customInput.focus();
+      return;
+    }
+    button.disabled = true;
+    setChildMsg('正在保存……', true);
+    try {
+      var res = await w.sb.rpc('chunya_save_child', { p_name: name, p_age: age });
+      if (res.error) throw res.error;
+      setChildMsg('保存好了，正在进入家庭主页……', true);
+      w.location.replace('home.html#home');
+    } catch (e) {
+      var message = (e && e.message) || '保存失败，请稍后再试。';
+      if (e && e.code === 'PGRST202' || /could not find the function|schema cache/i.test(message)) {
+        message = '保存功能还没有启用，请先在 Supabase 执行家庭主页迁移。';
+      } else if (/Failed to fetch|NetworkError/i.test(message)) {
+        message = '网络连接失败，请检查网络后再试。';
+      } else if (typeof w.Chunya.errText === 'function') {
+        message = w.Chunya.errText(message);
+      }
+      setChildMsg(message);
+      button.disabled = false;
+    }
+  }
+
+  function wireSave(vmi) {
+    var button = document.getElementById('child-confirm');
+    if (!button) return;
+    button.addEventListener('click', function () { saveChild(vmi); });
   }
 
   function useRuntime() {
